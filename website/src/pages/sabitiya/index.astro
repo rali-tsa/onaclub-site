@@ -1,0 +1,163 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import EventCard from '../../components/EventCard.astro';
+import Photo from '../../components/Photo.astro';
+import { getUpcoming, getPast, getAlbums, seasonLabel, fmt, CATEGORY_LABELS } from '../../lib/content';
+
+const upcoming = await getUpcoming();
+const past = (await getPast()).slice(0, 4);
+const albums = await getAlbums();
+const cats = [...new Set(upcoming.map((e) => e.category))];
+
+// Групи по месец за списъка
+const groups = new Map<string, typeof upcoming>();
+for (const e of upcoming) {
+  const k = e.date.slice(0, 7);
+  if (!groups.has(k)) groups.set(k, []);
+  groups.get(k)!.push(e);
+}
+// Месечни мрежи (понеделник първи)
+const months = [...groups.keys()].map((k) => {
+  const [y, m] = k.split('-').map(Number);
+  const first = new Date(Date.UTC(y, m - 1, 1)).getUTCDay();
+  const offset = (first + 6) % 7;
+  const days = new Date(Date.UTC(y, m, 0)).getUTCDate();
+  const cells: ({ d: number; iso: string } | null)[] = Array(offset).fill(null);
+  for (let d = 1; d <= days; d++) cells.push({ d, iso: `${k}-${String(d).padStart(2, '0')}` });
+  while (cells.length % 7) cells.push(null);
+  return { key: k, label: fmt.monthYear(`${k}-01`), cells, events: groups.get(k)! };
+});
+const pastAlbum = (title: string) => albums.find((a) => a.title === title);
+---
+<Layout title="Събития" active="events" description="Календар на събитията на ONA Club във Варна: партита, брънчове, книжен клуб и работилници.">
+  <section class="wrap top">
+    <span class="eyebrow">Варна · Сезон {seasonLabel()}</span>
+    <h1 class="ev big-title">Събития</h1>
+    <p class="lead">Избери събитие и си запази място. Билетите често свършват по-бързо, отколкото очакваш.</p>
+    <div class="controls">
+      <div class="chips" role="group" aria-label="Филтър по тип">
+        <button type="button" class="chip" aria-pressed="true" data-cat="all">Всички</button>
+        {cats.map((c) => <button type="button" class="chip" aria-pressed="false" data-cat={c}>{CATEGORY_LABELS[c]}</button>)}
+      </div>
+      <div class="toggle" role="group" aria-label="Изглед">
+        <button type="button" aria-pressed="true" data-view="list">Списък</button>
+        <button type="button" aria-pressed="false" data-view="month">Месец</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap" data-pane="list">
+    {upcoming.length === 0 && <p class="empty">Новите събития идват скоро. Абонирай се за бюлетина най-долу и ще научиш първа.</p>}
+    {[...groups.entries()].map(([k, list]) => (
+      <div class="month-group">
+        <h2 class="ev mh">{fmt.monthYear(`${k}-01`)}</h2>
+        <div class="rows">{list.map((e) => <EventCard e={e} layout="row" />)}</div>
+      </div>
+    ))}
+  </section>
+
+  <section class="wrap" data-pane="month" hidden>
+    {months.map((m) => (
+      <div class="cal">
+        <h2 class="ev mh">{m.label}</h2>
+        <div class="grid" role="table" aria-label={m.label}>
+          {['Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб', 'Нд'].map((d) => <div class="wd" role="columnheader">{d}</div>)}
+          {m.cells.map((c) => {
+            const evs = c ? m.events.filter((e) => e.date === c.iso) : [];
+            return (
+              <div class:list={['cell', !c && 'blank', evs.length && 'has']} role="cell">
+                {c && <span class="n">{c.d}</span>}
+                {evs.map((e) => <a href={`/sabitiya/${e.slug}`} class="cal-ev" data-cat={e.category}>{e.title}</a>)}
+              </div>
+            );
+          })}
+        </div>
+      </div>
+    ))}
+  </section>
+
+  <section class="wrap cal-actions">
+    <a href="/sabitiya.ics" class="btn btn-line">Добави всички в моя календар</a>
+  </section>
+
+  {past.length > 0 && (
+    <section class="wrap section">
+      <div class="sec-head">
+        <h2 class="ev past-title">Минали събития</h2>
+        <a href="/galeriya" class="btn btn-red btn-lg">Разгледай галерията →</a>
+      </div>
+      <div class="past">
+        {past.map((e) => {
+          const al = pastAlbum(e.title);
+          return (
+            <a href={al ? `/galeriya/${al.slug}` : '/galeriya'} class="past-item">
+              <Photo src={al?.cover || e.cover} ratio="1 / 1" />
+              <span>{e.title}</span>
+            </a>
+          );
+        })}
+      </div>
+    </section>
+  )}
+</Layout>
+
+<script>
+  const chips = document.querySelectorAll<HTMLButtonElement>('[data-cat].chip');
+  const views = document.querySelectorAll<HTMLButtonElement>('[data-view]');
+  const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Sofia' }).format(new Date());
+  // скрива събития, които са минали след последния билд
+  document.querySelectorAll<HTMLElement>('.ecard[data-date]').forEach((c) => { if (c.dataset.date! < today) c.remove(); });
+  document.querySelectorAll('.month-group').forEach((g) => { if (!g.querySelector('.ecard')) g.remove(); });
+
+  chips.forEach((b) => b.addEventListener('click', () => {
+    chips.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    const cat = b.dataset.cat;
+    document.querySelectorAll<HTMLElement>('.ecard, .cal-ev').forEach((el) => {
+      el.hidden = cat !== 'all' && el.dataset.cat !== cat;
+    });
+    document.querySelectorAll<HTMLElement>('.month-group').forEach((g) => {
+      g.hidden = ![...g.querySelectorAll<HTMLElement>('.ecard')].some((c) => !c.hidden);
+    });
+  }));
+  views.forEach((b) => b.addEventListener('click', () => {
+    views.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    document.querySelectorAll<HTMLElement>('[data-pane]').forEach((p) => { p.hidden = p.dataset.pane !== b.dataset.view; });
+  }));
+</script>
+
+<style>
+  .top { padding-top: 56px; padding-bottom: 32px; display: flex; flex-direction: column; gap: 12px; }
+  .big-title { font-size: clamp(52px, 8vw, 96px); }
+  .lead { font-size: 18px; max-width: 560px; }
+  .controls { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; margin-top: 12px; }
+  .chips { display: flex; gap: 10px; flex-wrap: wrap; }
+  .toggle { display: flex; background: #fff; border-radius: 999px; padding: 4px; }
+  .toggle button { border: 0; background: transparent; color: var(--red); font: inherit; font-weight: 700; font-size: 14px; padding: 10px 22px; border-radius: 999px; cursor: pointer; }
+  .toggle button[aria-pressed='true'] { background: var(--red); color: #fff; }
+  .month-group { margin-bottom: 36px; }
+  .mh { font-size: 32px; margin-bottom: 16px; }
+  .rows { display: flex; flex-direction: column; gap: 18px; }
+  .empty { font-size: 18px; padding: 24px 0; }
+  .cal { margin-bottom: 40px; }
+  .grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
+  .wd { font-size: 12px; font-weight: 700; text-align: center; padding: 6px 0; }
+  .cell { background: #fff; border-radius: 12px; min-height: 96px; padding: 8px; display: flex; flex-direction: column; gap: 4px; }
+  .cell.blank { background: transparent; }
+  .cell.has { background: var(--pink-pale); }
+  .n { font-size: 13px; font-weight: 700; }
+  .cal-ev { font-size: 12px; font-weight: 700; line-height: 1.3; background: var(--red); color: #fff; border-radius: 8px; padding: 4px 6px; text-decoration: none; }
+  .cal-ev:hover { color: #fff; background: var(--red-dark); }
+  .cal-actions { padding-bottom: 24px; }
+  .sec-head { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; margin-bottom: 20px; }
+  .past-title { font-size: clamp(34px, 4vw, 48px); }
+  .past { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .past-item { text-decoration: none; display: flex; flex-direction: column; gap: 8px; font-weight: 700; font-size: 14px; }
+  .past-item :global(.ph) { border-radius: 18px; }
+  @media (max-width: 720px) {
+    .top { padding-top: 24px; }
+    .cell { min-height: 56px; padding: 4px; }
+    .cal-ev { font-size: 0; padding: 0; width: 10px; height: 10px; border-radius: 99px; }
+    .past { grid-template-columns: 1fr 1fr; }
+    .sec-head .btn { width: 100%; }
+  }
+</style>

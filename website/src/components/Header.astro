@@ -1,0 +1,81 @@
+---
+import { getSite, getUpcoming, fmt } from '../lib/content';
+interface Props { active?: string; home?: boolean }
+const { active = '', home = false } = Astro.props;
+const site = await getSite();
+const upcoming = await getUpcoming();
+let bar: { text: string; link?: string } | null = null;
+if (site.announcement?.active && site.announcement.text) {
+  bar = { text: site.announcement.text, link: site.announcement.link || undefined };
+} else if (upcoming[0]) {
+  const e = upcoming[0];
+  bar = {
+    text: `Следващото събитие: ${e.title}${e.dateToBeConfirmed ? '' : ` · ${fmt.day(e.date)} ${fmt.month(e.date)}`}`,
+    link: `/sabitiya/${e.slug}`,
+  };
+}
+const nav = [
+  { id: 'events', label: 'Събития', href: '/sabitiya' },
+  { id: 'gallery', label: 'Галерия', href: '/galeriya' },
+  { id: 'about', label: 'За нас', href: '/za-nas' },
+  { id: 'contact', label: 'Контакти', href: '/kontakti' },
+];
+---
+{bar && (
+  <div class="bar">
+    {bar.text}{bar.link && <> <a href={bar.link}>Виж →</a></>}
+  </div>
+)}
+<header class="hdr">
+  <div class="wrap hdr-in">
+    {home ? <span class="logo-gap" aria-hidden="true"></span> : (
+      <a href="/" class="logo" aria-label="ONA Club – начало"><img src="/brand/ona-logo-red.png" alt="ONA Club" width="92" height="60" /></a>
+    )}
+    <nav aria-label="Основна навигация" class="nav" id="main-nav">
+      {nav.map((n) => (
+        <a href={n.href} aria-current={n.id === active ? 'page' : undefined}>{n.label}</a>
+      ))}
+      <a href="/sabitiya" class="btn btn-red">Билети</a>
+    </nav>
+    <div class="mob">
+      <a href="/sabitiya" class="btn btn-red mob-btn">Билети</a>
+      <button type="button" class="burger" aria-label="Меню" aria-expanded="false" aria-controls="main-nav">
+        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<script>
+  const b = document.querySelector<HTMLButtonElement>('.burger');
+  const n = document.getElementById('main-nav');
+  b?.addEventListener('click', () => {
+    const open = b.getAttribute('aria-expanded') === 'true';
+    b.setAttribute('aria-expanded', String(!open));
+    n?.classList.toggle('open', !open);
+  });
+</script>
+
+<style>
+  .bar { background: var(--pink); color: var(--red-dark); font-size: 13px; font-weight: 600; text-align: center; padding: 9px 16px; }
+  .bar a { font-weight: 800; color: var(--red); }
+  .hdr { border-bottom: 1px solid var(--border); background: var(--beige); position: relative; z-index: 20; }
+  .hdr-in { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding-top: 12px; padding-bottom: 12px; }
+  .logo img { height: 60px; width: auto; }
+  .logo-gap { height: 60px; }
+  .nav { display: flex; align-items: center; gap: 28px; }
+  .nav a:not(.btn) { text-decoration: none; font-size: 15px; font-weight: 600; padding: 6px 0; border-bottom: 2px solid transparent; }
+  .nav a[aria-current='page'] { font-weight: 700; border-bottom-color: var(--red); }
+  .mob { display: none; gap: 8px; align-items: center; }
+  .burger { width: 44px; height: 44px; border-radius: 999px; border: 0; background: var(--pink); color: var(--red); display: flex; align-items: center; justify-content: center; cursor: pointer; }
+  .mob-btn { min-height: 44px; padding: 0 18px; font-size: 14px; }
+  @media (max-width: 860px) {
+    .logo img { height: 48px; }
+    .logo-gap { height: 48px; }
+    .mob { display: flex; }
+    .nav { display: none; position: absolute; left: 0; right: 0; top: 100%; background: var(--beige); flex-direction: column; align-items: stretch; gap: 0; padding: 8px 16px 20px; border-bottom: 1px solid var(--border); }
+    .nav.open { display: flex; }
+    .nav a:not(.btn) { padding: 14px 4px; font-size: 18px; border-bottom: 1px solid var(--border); }
+    .nav .btn { margin-top: 14px; }
+  }
+</style>

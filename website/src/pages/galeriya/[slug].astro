@@ -1,0 +1,67 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Photo from '../../components/Photo.astro';
+import { getAlbums, fmt } from '../../lib/content';
+export async function getStaticPaths() {
+  return (await getAlbums()).map((a) => ({ params: { slug: a.slug } }));
+}
+const a = (await getAlbums()).find((x) => x.slug === Astro.params.slug)!;
+---
+<Layout title={a.title} active="gallery" image={a.cover} description={`Снимки от ${a.title} – ONA Club, Варна.`}>
+  <section class="wrap top">
+    <a href="/galeriya" class="back">← Всички албуми</a>
+    <span class="eyebrow">Албум</span>
+    <h1 class="ev title">{a.title}</h1>
+    <p class="meta">{fmt.day(a.date)} {fmt.month(a.date)} {a.date.slice(0, 4)}{a.venue && ` · ${a.venue}`}{a.photographer && ` · Снимки: ${a.photographer}`}</p>
+  </section>
+  <section class="wrap section pt0">
+    {a.photos.length === 0 ? <p>Снимките идват скоро.</p> : (
+      <div class="photos">
+        {a.photos.map((p, i) => (
+          <button type="button" class="ph-btn" data-i={i} aria-label={`Отвори снимка ${i + 1}`}>
+            <Photo src={p.image} alt={p.alt} ratio="3 / 4" />
+          </button>
+        ))}
+      </div>
+    )}
+    <p class="next"><a href="/sabitiya" class="btn btn-red btn-lg">Не пропускай следващото</a></p>
+  </section>
+  <dialog class="lb" aria-label="Снимка">
+    <img alt="" />
+    <button type="button" class="lb-x" aria-label="Затвори">×</button>
+    <button type="button" class="lb-prev" aria-label="Предишна">‹</button>
+    <button type="button" class="lb-next" aria-label="Следваща">›</button>
+  </dialog>
+  <script type="application/json" id="photos" set:html={JSON.stringify(a.photos.map((p) => ({ src: p.image, alt: p.alt })))} />
+</Layout>
+<script>
+  const photos: { src: string; alt: string }[] = JSON.parse(document.getElementById('photos')?.textContent || '[]');
+  const lb = document.querySelector<HTMLDialogElement>('.lb');
+  const img = lb?.querySelector('img');
+  let i = 0;
+  const show = (n: number) => { if (!img) return; i = (n + photos.length) % photos.length; img.src = photos[i].src; img.alt = photos[i].alt; };
+  document.querySelectorAll<HTMLButtonElement>('.ph-btn').forEach((b) => b.addEventListener('click', () => { show(Number(b.dataset.i)); lb?.showModal(); }));
+  lb?.querySelector('.lb-x')?.addEventListener('click', () => lb.close());
+  lb?.querySelector('.lb-prev')?.addEventListener('click', () => show(i - 1));
+  lb?.querySelector('.lb-next')?.addEventListener('click', () => show(i + 1));
+  lb?.addEventListener('keydown', (e) => { if (e.key === 'ArrowLeft') show(i - 1); if (e.key === 'ArrowRight') show(i + 1); });
+  lb?.addEventListener('click', (e) => { if (e.target === lb) lb.close(); });
+</script>
+<style>
+  .top { padding-top: 28px; padding-bottom: 28px; display: flex; flex-direction: column; gap: 10px; }
+  .back { font-weight: 700; font-size: 14px; text-decoration: none; }
+  .title { font-size: clamp(40px, 6vw, 72px); }
+  .meta { color: var(--red-soft); font-size: 15px; }
+  .pt0 { padding-top: 0; }
+  .photos { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+  .ph-btn { padding: 0; border: 0; background: none; cursor: zoom-in; border-radius: 16px; overflow: hidden; }
+  .next { text-align: center; margin-top: 40px; }
+  .lb { padding: 0; border: 0; background: transparent; max-width: 96vw; max-height: 96vh; }
+  .lb::backdrop { background: rgba(40, 4, 6, .9); }
+  .lb img { max-width: 92vw; max-height: 88vh; border-radius: 12px; }
+  .lb button { position: fixed; width: 48px; height: 48px; border-radius: 999px; border: 0; background: #fff; color: var(--red); font-size: 28px; cursor: pointer; }
+  .lb-x { top: 16px; right: 16px; }
+  .lb-prev { left: 16px; top: 50%; }
+  .lb-next { right: 16px; top: 50%; }
+  @media (max-width: 720px) { .photos { grid-template-columns: 1fr 1fr; } }
+</style>

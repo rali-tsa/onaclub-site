@@ -1,0 +1,123 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { reader, getSite } from '../lib/content';
+const pg = (await reader.singletons.partnersPage.read())!;
+const site = await getSite();
+const partners = (await reader.collections.partners.all()).map((p) => p.entry).sort((a, b) => (a.order ?? 0) - (b.order ?? 0));
+---
+<Layout title="Партньори" description="Партньорства и спонсорства с ONA Club – общност от стотици момичета във Варна.">
+  <section class="hero">
+    <div class="wrap hin">
+      <span class="kick">БРАНД ПАРТНЬОРСТВА · СПОНСОРСТВА · АКТИВАЦИИ</span>
+      <h1 class="ev">{pg.title}</h1>
+      {pg.intro && <p>{pg.intro}</p>}
+      <div class="btns">
+        <a href="#zapitvane" class="btn btn-white btn-lg">Изпрати запитване</a>
+        {pg.mediaKit && <a href={pg.mediaKit} class="btn btn-line btn-lg" download>Изтегли медиа кит (PDF)</a>}
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap section">
+    <h2 class="ev h2">Нашата аудитория</h2>
+    <div class="aud">{pg.audience.map((a) => <div class="tile"><div class="head v">{a.value}</div><p>{a.label}</p></div>)}</div>
+    {pg.audienceText && <p class="atext">{pg.audienceText}</p>}
+  </section>
+
+  {pg.ways.length > 0 && (
+    <section class="wrap section pt0">
+      <h2 class="ev h2">Как може брандът да участва</h2>
+      <div class="ways">{pg.ways.map((w) => <div class="tile left"><h3 class="ev">{w.title}</h3><ul>{w.items.map((i) => <li>{i}</li>)}</ul></div>)}</div>
+    </section>
+  )}
+
+  {pg.packages.length > 0 && (
+    <section class="wrap section pt0">
+      <h2 class="ev h2">Пакети</h2>
+      <div class="packs">
+        {pg.packages.map((p, i) => (
+          <details class="pack" open={i === 0 ? true : undefined}>
+            <summary>
+              <span><span class="eyebrow">{p.name}</span>{pg.showPrices ? <span class="ev price">{p.price}</span> : <span class="ev price small">Цена при запитване</span>}</span>
+              <span class="arr" aria-hidden="true"></span>
+            </summary>
+            <p>{p.text}</p>
+          </details>
+        ))}
+      </div>
+    </section>
+  )}
+
+  {partners.length > 0 && (
+    <section class="wrap section pt0 center">
+      <span class="eyebrow">С нас бяха</span>
+      <div class="logos">{partners.map((p) => <div class="logo-box">{p.logo ? <img src={p.logo} alt={p.name} loading="lazy" /> : <span>{p.name}</span>}</div>)}</div>
+    </section>
+  )}
+
+  <section id="zapitvane" class="inq">
+    <div class="wrap iin">
+      <div class="itxt">
+        <h2 class="ev h2">Да направим нещо заедно</h2>
+        <p>Разкажи ни за бранда си и ще ти предложим идея до {pg.replyDays} работни дни.</p>
+        <p class="contact">{site.phone && <>{site.phone}<br /></>}<a href={`mailto:${site.email}`}>{site.email}</a></p>
+      </div>
+      <form name="partnyorstvo" method="POST" action="/izprateno" data-netlify="true" netlify-honeypot="bot-field" class="form">
+        <input type="hidden" name="form-name" value="partnyorstvo" />
+        <p class="hp"><label>Не попълвай <input name="bot-field" /></label></p>
+        <label>Бранд / компания<input class="input" name="brand" required /></label>
+        <label>Имейл<input class="input" type="email" name="email" autocomplete="email" required /></label>
+        <label>Телефон (по желание)<input class="input" type="tel" name="phone" autocomplete="tel" /></label>
+        <label>За кое събитие или период?<input class="input" name="event" /></label>
+        <label>Съобщение<textarea class="input" name="message" required></textarea></label>
+        <p class="fine">Използваме данните само за да отговорим на запитването. <a href="/poveritelnost">Политика за поверителност</a></p>
+        <button type="submit" class="btn btn-red btn-lg">Изпрати запитване</button>
+      </form>
+    </div>
+  </section>
+</Layout>
+<style>
+  .hero { background: var(--red); color: #fff; padding: 72px 0; }
+  .hin { display: flex; flex-direction: column; gap: 18px; align-items: flex-start; }
+  .kick { font-size: 13px; font-weight: 700; letter-spacing: .1em; color: var(--pink-pale); }
+  .hero h1 { font-size: clamp(42px, 6vw, 80px); max-width: 900px; }
+  .hero p { font-size: 19px; color: var(--pink-pale); max-width: 620px; }
+  .btns { display: flex; gap: 12px; flex-wrap: wrap; }
+  .h2 { font-size: clamp(30px, 4vw, 48px); margin-bottom: 24px; }
+  .pt0 { padding-top: 0; }
+  .aud, .ways { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+  .tile { background: #fff; border-radius: 20px; padding: 24px; text-align: center; }
+  .tile.left { text-align: left; }
+  .v { font-size: 48px; line-height: 1; }
+  .atext { margin-top: 20px; font-size: 17px; max-width: 760px; }
+  .tile h3 { font-size: 26px; margin-bottom: 10px; }
+  .tile ul { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; }
+  .packs { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; align-items: start; }
+  .pack { background: #fff; border-radius: 20px; padding: 22px 24px; }
+  .pack summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+  .pack summary::-webkit-details-marker { display: none; }
+  .pack .eyebrow { display: block; }
+  .price { font-size: 40px; }
+  .price.small { font-size: 22px; }
+  .arr { width: 14px; height: 14px; border-right: 2.5px solid var(--red); border-bottom: 2.5px solid var(--red); transform: rotate(45deg); transition: transform .2s; flex: none; }
+  .pack[open] .arr { transform: rotate(-135deg); }
+  .pack p { margin-top: 12px; }
+  .center { text-align: center; }
+  .logos { display: flex; flex-wrap: wrap; gap: 16px; justify-content: center; margin-top: 20px; }
+  .logo-box { width: 170px; height: 76px; background: #fff; border-radius: 18px; display: flex; align-items: center; justify-content: center; padding: 10px 14px; font-weight: 700; font-size: 14px; }
+  .logo-box img { max-height: 100%; width: auto; object-fit: contain; }
+  .inq { background: #fff; padding: 72px 0; }
+  .iin { display: flex; flex-wrap: wrap; gap: 48px; }
+  .itxt { flex: 1 1 340px; display: flex; flex-direction: column; gap: 14px; font-size: 17px; }
+  .contact { font-weight: 700; }
+  .form { flex: 1 1 460px; display: flex; flex-direction: column; gap: 14px; }
+  .form label { display: flex; flex-direction: column; gap: 6px; font-weight: 700; font-size: 14px; }
+  .fine { font-size: 13px; color: var(--red-soft); }
+  @media (max-width: 720px) {
+    .hero { padding: 40px 0; }
+    .btns .btn, .form .btn { width: 100%; }
+    .packs { grid-template-columns: 1fr; }
+    .logo-box { width: calc(50% - 8px); }
+    .inq { padding: 44px 0; }
+  }
+</style>

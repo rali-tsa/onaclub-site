@@ -1,0 +1,17 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+<Layout title="Съобщението е изпратено" noindex>
+  <section class="wrap box-wrap">
+    <div class="box">
+      <h1 class="ev">Получихме съобщението ти!</h1>
+      <p>Ще ти отговорим възможно най-скоро.</p>
+      <a href="/sabitiya" class="btn btn-red">Виж предстоящите събития</a>
+    </div>
+  </section>
+</Layout>
+<style>
+  .box-wrap { padding: 80px 16px; display: flex; justify-content: center; }
+  .box { background: #fff; border-radius: 28px; padding: 48px 32px; max-width: 560px; text-align: center; display: flex; flex-direction: column; gap: 16px; align-items: center; }
+  h1 { font-size: 44px; }
+</style>

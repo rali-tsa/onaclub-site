@@ -1,0 +1,67 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { reader, getSite } from '../lib/content';
+const faq = (await reader.singletons.faq.read())!;
+const site = await getSite();
+const faqLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faq.items.map((i) => ({ '@type': 'Question', name: i.q, acceptedAnswer: { '@type': 'Answer', text: i.a } })),
+};
+---
+<Layout title="Контакти" active="contact" description="Свържи се с ONA Club и виж отговорите на най-честите въпроси.">
+  <script type="application/ld+json" slot="head" set:html={JSON.stringify(faqLd)} />
+  <section class="wrap section top">
+    <div class="left">
+      <h1 class="ev big-title">Контакти</h1>
+      {faq.intro && <p class="lead">{faq.intro}</p>}
+      <div class="links">
+        <a href={`mailto:${site.email}`}>✉ {site.email}</a>
+        {site.instagram && <a href={`https://www.instagram.com/${site.instagram}/`} rel="noopener">◎ Instagram @{site.instagram}</a>}
+        {site.tiktok && <a href={`https://www.tiktok.com/@${site.tiktok}`} rel="noopener">♪ TikTok @{site.tiktok}</a>}
+      </div>
+    </div>
+    <form name="kontakt" method="POST" action="/izprateno" data-netlify="true" netlify-honeypot="bot-field" class="form">
+      <input type="hidden" name="form-name" value="kontakt" />
+      <p class="hp"><label>Не попълвай <input name="bot-field" /></label></p>
+      <h2 class="ev h2">Пиши ни</h2>
+      <label>Име<input class="input" name="name" autocomplete="given-name" required /></label>
+      <label>Имейл<input class="input" type="email" name="email" autocomplete="email" required /></label>
+      <label>Тема
+        <select class="input" name="topic">
+          <option>Въпрос за събитие</option>
+          <option>Билети</option>
+          <option>Партньорство</option>
+          <option>Друго</option>
+        </select>
+      </label>
+      <label>Съобщение<textarea class="input" name="message" required></textarea></label>
+      <p class="fine">Използваме данните само за да ти отговорим. <a href="/poveritelnost">Политика за поверителност</a></p>
+      <button type="submit" class="btn btn-red btn-lg">Изпрати</button>
+    </form>
+  </section>
+  <section class="wrap section pt0">
+    <h2 class="ev h2">Често задавани въпроси</h2>
+    <div class="faqs">
+      {faq.items.map((i, n) => (
+        <details class="faq" open={n === 0 ? true : undefined}><summary>{i.q}</summary><p>{i.a}</p></details>
+      ))}
+    </div>
+  </section>
+</Layout>
+<style>
+  .top { display: flex; flex-wrap: wrap; gap: 48px; }
+  .left { flex: 1 1 380px; display: flex; flex-direction: column; gap: 18px; }
+  .big-title { font-size: clamp(52px, 8vw, 96px); }
+  .lead { font-size: 18px; }
+  .links { display: flex; flex-direction: column; gap: 10px; }
+  .links a { background: #fff; border-radius: 18px; padding: 16px 20px; text-decoration: none; font-weight: 700; }
+  .form { flex: 1 1 460px; background: #fff; border-radius: 26px; padding: 32px; display: flex; flex-direction: column; gap: 14px; }
+  .form label { display: flex; flex-direction: column; gap: 6px; font-weight: 700; font-size: 14px; }
+  .form .input { background: var(--beige); }
+  .h2 { font-size: clamp(28px, 3.4vw, 44px); margin-bottom: 18px; }
+  .fine { font-size: 13px; color: var(--red-soft); }
+  .pt0 { padding-top: 0; }
+  .faqs { display: flex; flex-direction: column; gap: 12px; max-width: 860px; }
+  @media (max-width: 720px) { .form { padding: 22px; } .form .btn { width: 100%; } }
+</style>

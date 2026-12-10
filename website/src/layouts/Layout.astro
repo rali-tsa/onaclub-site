@@ -1,0 +1,64 @@
+---
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import TicketPopup from '../components/TicketPopup.astro';
+
+interface Props {
+  title: string;
+  description?: string;
+  image?: string | null;
+  active?: string;
+  home?: boolean;
+  noindex?: boolean;
+  bare?: boolean;
+}
+const {
+  title,
+  description = 'ONA Club събира момичета във Варна на тематични партита, брънчове и работилници. Идваш сама, тръгваш си с нови приятелки.',
+  image,
+  active,
+  home = false,
+  noindex = false,
+  bare = false,
+} = Astro.props;
+const fullTitle = home ? 'ONA Club – събития за момичета във Варна' : `${title} – ONA Club`;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const ogImage = new URL(image || '/brand/ona-logo-red.png', Astro.site);
+const plausible = import.meta.env.PUBLIC_PLAUSIBLE_DOMAIN;
+---
+<!doctype html>
+<html lang="bg">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <meta name="theme-color" content="#A21216" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="alternate" type="application/rss+xml" title="Събития на ONA Club" href="/sabitiya/rss.xml" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="bg_BG" />
+    <meta property="og:site_name" content="ONA Club" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:url" content={canonical} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <slot name="head" />
+    {plausible && <script defer data-domain={plausible} src="https://plausible.io/js/script.js"></script>}
+  </head>
+  <body>
+    <a href="#main" class="skip">Към съдържанието</a>
+    {!bare && <Header active={active} home={home} />}
+    <main id="main"><slot /></main>
+    {!bare && <Footer />}
+    <TicketPopup />
+    <script>
+      import '../lib/subscribe-client';
+    </script>
+  </body>
+</html>

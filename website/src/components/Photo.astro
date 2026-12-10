@@ -1,0 +1,9 @@
+---
+/** Снимка или розово празно място, докато няма снимка. */
+interface Props { src?: string | null; alt?: string; class?: string; style?: string; ratio?: string; eager?: boolean }
+const { src, alt = '', class: cls = '', style = '', ratio, eager = false } = Astro.props;
+const st = [ratio ? `aspect-ratio: ${ratio}` : '', style].filter(Boolean).join('; ');
+---
+<div class:list={['ph', !src && 'ph-empty', cls]} style={st}>
+  {src && <img src={src} alt={alt} loading={eager ? 'eager' : 'lazy'} decoding="async" />}
+</div>

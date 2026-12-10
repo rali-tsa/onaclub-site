@@ -1,0 +1,49 @@
+---
+import { getAlbums } from '../lib/content';
+// Снимка в поп-ъпа: корицата на последния албум със снимка
+const albums = await getAlbums();
+const photo = albums.find((a) => a.cover)?.cover ?? null;
+---
+<dialog id="nl-popup" class="pop" aria-labelledby="pop-title">
+  <div class="ph pop-photo">{photo && <img src={photo} alt="" loading="lazy" />}</div>
+  <button type="button" class="x" data-close aria-label="Затвори">×</button>
+  <form class="body" data-source="popup" novalidate>
+    <span class="eyebrow">Бюлетинът на ONA Club</span>
+    <h2 id="pop-title" class="head">Научавай <em>първа</em> за всяко събитие</h2>
+    <p>Новите събития идват първо в пощата ти, преди да ги обявим в Instagram.</p>
+    <ul>
+      <li>Първа виждаш новите дати и си взимаш билет преди всички.</li>
+      <li>Ранните билети често са по-изгодни, така че си струва да си навреме.</li>
+      <li>И от време на време малки изненади само за абонати.</li>
+    </ul>
+    <label for="pop-email" class="sr-only">Твоят имейл</label>
+    <input id="pop-email" class="input" name="email" type="email" autocomplete="email" required placeholder="Твоят имейл" />
+    <div class="hp" aria-hidden="true"><label>Не попълвай<input name="website" tabindex="-1" autocomplete="off" /></label></div>
+    <label class="check"><input type="checkbox" name="consent" required /> <span>Съгласна съм да получавам бюлетина на ONA Club по имейл. Мога да се отпиша по всяко време.</span></label>
+    <p class="msg" role="status" aria-live="polite"></p>
+    <button type="submit" class="btn btn-red btn-lg btn-block">Абонирай ме и продължи към билетите</button>
+    <a href="#" class="btn btn-line btn-lg btn-block" data-skip>Продължи без абонамент</a>
+    <p class="fine">Как пазим данните ти: <a href="/poveritelnost">Политика за поверителност</a>.</p>
+  </form>
+</dialog>
+
+<style>
+  .pop { width: min(560px, calc(100% - 24px)); max-height: calc(100dvh - 24px); padding: 0; border: 0; border-radius: 28px; background: var(--beige); color: var(--red); overflow: auto; box-shadow: 0 30px 80px rgba(162, 18, 22, .35); }
+  .pop::backdrop { background: rgba(162, 18, 22, .62); }
+  .pop-photo { height: 180px; }
+  .x { position: absolute; top: 14px; right: 14px; width: 44px; height: 44px; border-radius: 999px; border: 0; background: #fff; color: var(--red); font-size: 24px; cursor: pointer; }
+  .body { padding: 26px 28px 28px; display: flex; flex-direction: column; gap: 12px; }
+  h2 { font-size: 36px; }
+  ul { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; font-size: 15px; }
+  li { display: flex; gap: 10px; }
+  li::before { content: '✦'; }
+  .msg { font-weight: 700; min-height: 1em; font-size: 14px; }
+  .fine { font-size: 12px; color: var(--red-soft); }
+  @media (max-width: 600px) {
+    .pop { margin: auto auto 0; width: 100%; max-width: 100%; border-radius: 26px 26px 0 0; }
+    .pop-photo { height: 140px; }
+    h2 { font-size: 28px; }
+    .body .btn-lg { font-size: 15px; min-height: 52px; padding: 0 18px; }
+    .body { padding: 18px 20px 24px; gap: 10px; }
+  }
+</style>

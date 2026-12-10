@@ -1,0 +1,64 @@
+---
+import { getSite } from '../lib/content';
+import NewsletterForm from './NewsletterForm.astro';
+const site = await getSite();
+const year = new Date().getFullYear();
+---
+<footer class="ftr">
+  <div class="wrap">
+    <div class="top">
+      <div class="lead">
+        <h2 class="big">{site.footerTitle}</h2>
+        <p>{site.footerText}</p>
+      </div>
+      <NewsletterForm id="abonirane" source="footer" />
+    </div>
+    <div class="cols">
+      <div class="brand">
+        <img src="/brand/ona-logo-white.png" alt="ONA Club" width="92" height="60" loading="lazy" />
+        <p>Събития за момичета във Варна.</p>
+      </div>
+      <nav aria-label="Долна навигация" class="links">
+        <a href="/sabitiya">Събития</a>
+        <a href="/galeriya">Галерия</a>
+        <a href="/za-nas">За нас</a>
+        <a href="/kontakti">Контакти</a>
+        <a href="/partners">Партньори</a>
+      </nav>
+      <div class="links">
+        {site.instagram && <a href={`https://www.instagram.com/${site.instagram}/`} rel="noopener">Instagram @{site.instagram}</a>}
+        {site.tiktok && <a href={`https://www.tiktok.com/@${site.tiktok}`} rel="noopener">TikTok @{site.tiktok}</a>}
+        {site.email && <a href={`mailto:${site.email}`}>{site.email}</a>}
+      </div>
+    </div>
+    <div class="legal">
+      <span>© {year} ONA Club</span>
+      <a href="/poveritelnost">Поверителност</a>
+      <a href="/biskvitki">Бисквитки</a>
+      <a href="/usloviya">Общи условия</a>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .ftr { background: var(--red); color: #fff; padding: 56px 0 28px; }
+  .ftr a { color: #fff; text-decoration: none; }
+  .ftr a:hover { text-decoration: underline; color: #fff; }
+  .top { display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-end; justify-content: space-between; padding-bottom: 40px; border-bottom: 1px solid #c2474b; }
+  .lead { flex: 1 1 380px; }
+  .lead h2 { font-size: 44px; margin-bottom: 10px; }
+  .lead p { color: var(--pink-pale); font-size: 15px; }
+  .top :global(form) { flex: 1 1 420px; }
+  .cols { display: flex; flex-wrap: wrap; gap: 40px; justify-content: space-between; padding: 36px 0; }
+  .brand img { height: 60px; width: auto; margin-bottom: 10px; }
+  .brand p { color: var(--pink-pale); font-size: 14px; }
+  .links { display: flex; flex-direction: column; gap: 10px; font-size: 15px; font-weight: 600; }
+  .legal { display: flex; flex-wrap: wrap; gap: 18px; font-size: 13px; color: var(--pink-pale); border-top: 1px solid #c2474b; padding-top: 20px; }
+  .legal a { color: var(--pink-pale); }
+  @media (max-width: 720px) {
+    .ftr { padding-top: 40px; }
+    .lead h2 { font-size: 34px; }
+    .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+    .brand { grid-column: 1 / -1; }
+  }
+</style>

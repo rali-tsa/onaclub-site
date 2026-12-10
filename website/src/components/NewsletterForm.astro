@@ -1,0 +1,31 @@
+---
+/** Форма за бюлетина (използва се във футъра). Изпраща към /api/subscribe. */
+interface Props { id?: string; source: string }
+const { id, source } = Astro.props;
+const fid = `nl-${source}`;
+---
+<form id={id} class="nl" data-subscribe data-source={source} novalidate>
+  <div class="row">
+    <label for={fid} class="sr-only">Твоят имейл</label>
+    <input id={fid} name="email" type="email" autocomplete="email" required placeholder="Твоят имейл" />
+    <button type="submit">Абонирай ме</button>
+  </div>
+  <div class="hp" aria-hidden="true"><label>Не попълвай<input name="website" tabindex="-1" autocomplete="off" /></label></div>
+  <label class="consent"><input type="checkbox" name="consent" required /> <span>Съгласна съм да получавам бюлетина на ONA Club по имейл. Мога да се отпиша по всяко време. <a href="/poveritelnost">Политика за поверителност</a></span></label>
+  <p class="msg" role="status" aria-live="polite"></p>
+</form>
+
+<style>
+  .nl { display: flex; flex-direction: column; gap: 10px; }
+  .row { display: flex; gap: 10px; flex-wrap: wrap; }
+  input[type='email'] { flex: 1 1 220px; min-height: 48px; border-radius: 14px; border: 0; background: var(--beige); color: var(--red); padding: 0 16px; font: inherit; font-size: 16px; }
+  input[type='email']::placeholder { color: #c06a6a; }
+  button { min-height: 48px; border: 0; border-radius: 999px; background: #fff; color: var(--red); font: inherit; font-weight: 800; font-size: 15px; padding: 0 24px; cursor: pointer; }
+  button:hover { background: var(--pink-pale); }
+  button[disabled] { opacity: .6; cursor: wait; }
+  .consent { display: flex; gap: 10px; align-items: flex-start; font-size: 13px; color: var(--pink-pale); line-height: 1.45; }
+  .consent input { margin-top: 2px; width: 18px; height: 18px; accent-color: #fff; flex: none; }
+  .consent a { color: #fff; text-decoration: underline; }
+  .msg { font-size: 14px; font-weight: 700; color: #fff; min-height: 1em; }
+  @media (max-width: 720px) { button { width: 100%; } }
+</style>

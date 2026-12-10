@@ -1,0 +1,88 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Photo from '../components/Photo.astro';
+import { reader, getAlbums, getSite } from '../lib/content';
+const about = (await reader.singletons.about.read())!;
+const site = await getSite();
+const albums = await getAlbums();
+const strip = albums.flatMap((a) => a.photos.map((p) => p.image)).filter(Boolean).slice(0, 6) as (string | null)[];
+while (strip.length < 6) strip.push(null);
+const fp = [...about.founderPhotos]; while (fp.length < 2) fp.push(null);
+---
+<Layout title="За нас" active="about" description="ONA Club е общност за момичета във Варна, създадена от Калина Георгиева.">
+  <section class="wrap hero">
+    <img src="/brand/ona-logo-red.png" alt="ONA Club" width="400" height="261" class="logo" />
+    <h1 class="head h1">{about.title} <em>{about.titleAccent}</em>.</h1>
+    {about.intro && <p class="lead">{about.intro}</p>}
+  </section>
+
+  <section class="founder">
+    <div class="wrap fin">
+      <div class="pics">
+        <Photo src={about.founderPhoto} ratio="3 / 4" class="span2" alt={about.founderName} />
+        <Photo src={fp[0]} ratio="1 / 1" /><Photo src={fp[1]} ratio="1 / 1" />
+      </div>
+      <div class="ftxt">
+        <span class="eyebrow">Създателката</span>
+        <h2 class="head h1">{about.founderName}</h2>
+        {about.founderQuote && <p class="q">„{about.founderQuote}“</p>}
+        {about.founderBio && about.founderBio.split(/\n\n+/).map((p) => <p>{p}</p>)}
+        <span class="sign">{about.founderName.split(' ')[0]}</span>
+        <div class="btns">
+          <a href="/kontakti" class="btn btn-red">Пиши на Калина</a>
+          <a href={`https://www.instagram.com/${site.instagram}/`} rel="noopener" class="btn btn-line">@{site.instagram}</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {about.rules.length > 0 && (
+    <section class="wrap section">
+      <h2 class="head h2 mb">Нашите правила</h2>
+      <div class="rules">
+        {about.rules.map((r, i) => (
+          <div class="rule"><span class="big n">{String(i + 1).padStart(2, '0')}</span><h3 class="head">{r.title}</h3><p>{r.text}</p></div>
+        ))}
+      </div>
+    </section>
+  )}
+
+  <section class="wrap section pt0">
+    <div class="strip">{strip.map((s) => <Photo src={s} ratio="1 / 1" />)}</div>
+    <div class="cta">
+      <h2 class="head h2">Ела на първото си събитие</h2>
+      <a href="/sabitiya" class="btn btn-red btn-lg">Виж календара</a>
+    </div>
+  </section>
+</Layout>
+<style>
+  .hero { padding-top: 64px; padding-bottom: 64px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 22px; }
+  .logo { width: 100%; max-width: 400px; height: auto; }
+  .h1 { font-size: clamp(38px, 5.5vw, 66px); }
+  .h2 { font-size: clamp(30px, 4vw, 50px); }
+  .lead { font-size: 19px; line-height: 1.7; max-width: 720px; }
+  .founder { background: #fff; padding: 80px 0; }
+  .fin { display: flex; flex-wrap: wrap; gap: 56px; align-items: center; }
+  .pics { flex: 1 1 400px; max-width: 540px; display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .pics :global(.ph) { border-radius: 20px; }
+  .pics :global(.span2) { grid-column: span 2; }
+  .ftxt { flex: 1 1 440px; display: flex; flex-direction: column; gap: 20px; font-size: 17px; line-height: 1.7; }
+  .q { font-size: 18px; }
+  .btns { display: flex; gap: 12px; flex-wrap: wrap; }
+  .mb { margin-bottom: 28px; }
+  .rules { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+  .rule { background: var(--pink); border-radius: 24px; padding: 32px; display: flex; flex-direction: column; gap: 12px; }
+  .rule .n { font-size: 56px; color: #fff; }
+  .rule h3 { font-size: 26px; }
+  .pt0 { padding-top: 0; }
+  .strip { display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; }
+  .strip :global(.ph) { border-radius: 16px; }
+  .cta { text-align: center; margin-top: 48px; display: flex; flex-direction: column; align-items: center; gap: 16px; }
+  @media (max-width: 720px) {
+    .hero { padding-top: 28px; padding-bottom: 28px; }
+    .logo { max-width: 240px; }
+    .founder { padding: 40px 0; }
+    .strip { grid-template-columns: repeat(3, 1fr); }
+    .btns .btn, .cta .btn { width: 100%; }
+  }
+</style>

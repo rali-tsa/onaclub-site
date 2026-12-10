@@ -1,0 +1,32 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+<Layout title="Благодарим" noindex>
+  <section class="wrap box-wrap">
+    <div class="box" id="pending">
+      <div class="icon" aria-hidden="true">✉</div>
+      <h1 class="ev">Почти готово!</h1>
+      <p>Изпратихме ти имейл. Натисни линка в него, за да потвърдиш абонамента. Не го виждаш? Провери „Промоции“ или „Спам“.</p>
+    </div>
+    <div class="box" id="confirmed" hidden>
+      <div class="icon solid" aria-hidden="true">♥</div>
+      <h1 class="ev">Вътре си!</h1>
+      <p>Ще ти пишем, когато има нещо, което не бива да изпускаш.</p>
+      <a href="/sabitiya" class="btn btn-red">Виж предстоящите събития</a>
+    </div>
+  </section>
+</Layout>
+<script>
+  if (new URLSearchParams(location.search).get('confirmed')) {
+    document.getElementById('pending')!.hidden = true;
+    document.getElementById('confirmed')!.hidden = false;
+  }
+</script>
+<style>
+  .box-wrap { padding: 80px 16px; display: flex; justify-content: center; }
+  .box { background: #fff; border-radius: 28px; padding: 48px 32px; max-width: 560px; text-align: center; display: flex; flex-direction: column; gap: 16px; align-items: center; }
+  .box[hidden] { display: none; }
+  .icon { width: 72px; height: 72px; border-radius: 999px; background: var(--pink); display: flex; align-items: center; justify-content: center; font-size: 32px; }
+  .icon.solid { background: var(--red); color: #fff; }
+  h1 { font-size: 52px; }
+</style>

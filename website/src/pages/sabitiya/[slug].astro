@@ -1,0 +1,146 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Photo from '../../components/Photo.astro';
+import EventCard from '../../components/EventCard.astro';
+import { getEvents, getAlbums, todaySofia, fmt, ctaFor, eventTimeLabel } from '../../lib/content';
+
+export async function getStaticPaths() {
+  const events = await getEvents();
+  return events.map((e) => ({ params: { slug: e.slug } }));
+}
+const { slug } = Astro.params;
+const events = await getEvents();
+const e = events.find((x) => x.slug === slug)!;
+const albums = await getAlbums();
+const album = e.pastAlbum ? albums.find((a) => a.slug === e.pastAlbum) : undefined;
+const today = todaySofia();
+const isPast = e.date < today;
+const cta = ctaFor(e);
+const ctaHref = cta.kind === 'remind' ? '#' : e.ticketUrl || '/kontakti';
+
+// Препоръки: ръчно избрани или следващите (първо от същия тип)
+let rec = (e.recommended ?? []).map((s) => events.find((x) => x.slug === s)).filter((x): x is (typeof events)[number] => !!x && x.date >= today);
+if (rec.length === 0) {
+  const others = events.filter((x) => x.slug !== e.slug && x.date >= today);
+  rec = [...others.filter((x) => x.category === e.category), ...others.filter((x) => x.category !== e.category)].slice(0, 3);
+}
+const timeRange = e.startTime ? `${e.startTime}${e.endTime ? ` – ${e.endTime}` : ''}` : 'Часът предстои';
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Event',
+  name: e.title,
+  startDate: e.startTime ? `${e.date}T${e.startTime}:00+02:00` : e.date,
+  ...(e.endTime ? {} : {}),
+  eventStatus: 'https://schema.org/EventScheduled',
+  eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+  location: { '@type': 'Place', name: e.venue || 'Варна', address: { '@type': 'PostalAddress', addressLocality: 'Варна', addressCountry: 'BG' } },
+  description: e.shortDescription,
+  image: e.cover ? [new URL(e.cover, Astro.site).href] : undefined,
+  organizer: { '@type': 'Organization', name: 'ONA Club', url: 'https://onaclub.bg' },
+  ...(e.ticketUrl ? { offers: { '@type': 'Offer', url: e.ticketUrl, availability: 'https://schema.org/InStock' } } : {}),
+};
+---
+<Layout title={e.title} description={e.shortDescription || undefined} image={e.cover} active="events">
+  <script type="application/ld+json" slot="head" set:html={JSON.stringify(jsonLd)} />
+  <section class="wrap ev-top">
+    <a href="/sabitiya" class="back">← Всички събития</a>
+    <div class="ev-grid">
+      <Photo src={e.cover} ratio="4 / 5" class="cover" alt={e.title} eager />
+      <div class="info">
+        <div class="tags"><span class="tag">{e.categoryLabel}</span>{isPast && <span class="tag">Отминало</span>}</div>
+        <h1 class="ev title">{e.title}</h1>
+        {e.shortDescription && <p class="lead">{e.shortDescription}</p>}
+        <div class="facts">
+          <div><div class="k">КОГА</div><div class="v">{e.dateToBeConfirmed ? 'Датата предстои' : fmt.long(e.date)}<br />{timeRange}</div></div>
+          <div><div class="k">КЪДЕ</div><div class="v">{e.venue || 'Мястото предстои'}{e.mapUrl && <><br /><a href={e.mapUrl} rel="noopener">Отвори в Google Maps</a></>}</div></div>
+          {e.dressCode && <div class="wide"><div class="k">ДРЕСКОД</div><div class="v">{e.dressCode}</div></div>}
+        </div>
+        {!isPast && (
+          <div class="cta">
+            <a href={ctaHref} class="btn btn-red btn-lg" data-ticket={cta.kind === 'ticket' ? '' : undefined} data-remind={cta.kind === 'remind' ? '' : undefined}>{cta.label}</a>
+            <a href={`/sabitiya/${e.slug}.ics`} class="btn btn-line btn-lg">Добави в календара</a>
+          </div>
+        )}
+      </div>
+    </div>
+  </section>
+
+  {(e.description || e.program.length > 0 || e.importantInfo.length > 0) && (
+    <section class="wrap section details">
+      <div class="col">
+        {e.description && <div class="desc">{e.description.split(/\n\n+/).map((p) => <p>{p}</p>)}</div>}
+        {e.program.length > 0 && (<>
+          <h2 class="ev h2s">Програма</h2>
+          <ul class="prog">{e.program.map((p) => <li>{p}</li>)}</ul>
+        </>)}
+      </div>
+      {e.importantInfo.length > 0 && (
+        <aside class="box">
+          <h2 class="ev h3s">Важно да знаеш</h2>
+          <ul>{e.importantInfo.map((p) => <li>{p}</li>)}</ul>
+        </aside>
+      )}
+    </section>
+  )}
+
+  {album && album.photos.length > 0 && (
+    <section class="wrap section pt0">
+      <h2 class="ev h2s">{e.pastAlbumTitle || 'Миналата година'}</h2>
+      <div class="pgrid">{album.photos.slice(0, 8).map((p) => <Photo src={p.image} alt={p.alt} ratio="1 / 1" />)}</div>
+      <p class="mt"><a href={`/galeriya/${album.slug}`} class="btn btn-line">Виж целия албум</a></p>
+    </section>
+  )}
+
+  {rec.length > 0 && (
+    <section class="wrap section pt0">
+      <h2 class="ev h2s">Може да ти хареса още</h2>
+      <div class="rgrid">{rec.map((r) => <EventCard e={r} />)}</div>
+    </section>
+  )}
+
+  {!isPast && (
+    <div class="sticky">
+      <span>{e.dateToBeConfirmed ? 'Датата предстои' : `${fmt.day(e.date)} ${fmt.month(e.date)}`}{e.startTime && ` · ${e.startTime}`}</span>
+      <a href={ctaHref} class="btn btn-red" data-ticket={cta.kind === 'ticket' ? '' : undefined} data-remind={cta.kind === 'remind' ? '' : undefined}>{cta.label}</a>
+    </div>
+  )}
+</Layout>
+
+<style>
+  .ev-top { padding-top: 28px; padding-bottom: 24px; }
+  .back { font-weight: 700; font-size: 14px; text-decoration: none; }
+  .ev-grid { display: flex; flex-wrap: wrap; gap: 48px; margin-top: 20px; align-items: flex-start; }
+  .ev-grid :global(.cover) { flex: 1 1 420px; max-width: 520px; border-radius: 26px; }
+  .info { flex: 1 1 440px; display: flex; flex-direction: column; gap: 18px; }
+  .tags { display: flex; gap: 8px; }
+  .tag { background: #fff; font-weight: 700; font-size: 13px; padding: 6px 12px; border-radius: 999px; }
+  .title { font-size: clamp(40px, 5.5vw, 72px); }
+  .lead { font-size: 18px; }
+  .facts { background: #fff; border-radius: 20px; padding: 20px 24px; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .wide { grid-column: 1 / -1; }
+  .k { font-size: 12px; font-weight: 700; color: var(--red-soft); letter-spacing: .08em; }
+  .v { font-weight: 700; margin-top: 4px; }
+  .v a { font-weight: 600; font-size: 14px; }
+  .cta { display: flex; gap: 12px; flex-wrap: wrap; }
+  .details { display: flex; flex-wrap: wrap; gap: 40px; align-items: flex-start; }
+  .col { flex: 1 1 520px; display: flex; flex-direction: column; gap: 18px; }
+  .desc { display: flex; flex-direction: column; gap: 12px; font-size: 17px; }
+  .h2s { font-size: clamp(30px, 3.4vw, 44px); margin-bottom: 18px; }
+  .h3s { font-size: 30px; margin-bottom: 14px; }
+  .prog { margin: 0; padding-left: 22px; display: flex; flex-direction: column; gap: 10px; font-size: 17px; }
+  .box { flex: 1 1 340px; background: #fff; border-radius: 22px; padding: 30px; }
+  .box ul { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 10px; font-size: 15px; }
+  .pt0 { padding-top: 0; }
+  .pgrid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+  .pgrid :global(.ph) { border-radius: 16px; }
+  .mt { margin-top: 20px; }
+  .rgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
+  .sticky { display: none; }
+  @media (max-width: 720px) {
+    .ev-grid { gap: 20px; }
+    .facts { grid-template-columns: 1fr; padding: 18px; }
+    .cta { display: none; }
+    .pgrid { grid-template-columns: 1fr 1fr; }
+    .sticky { display: flex; position: sticky; bottom: 0; z-index: 10; background: var(--beige); border-top: 1px solid var(--border); padding: 12px 16px; gap: 10px; align-items: center; justify-content: space-between; font-weight: 700; font-size: 14px; }
+  }
+</style>

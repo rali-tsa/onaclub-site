@@ -1,0 +1,57 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Photo from '../../components/Photo.astro';
+import { getAlbums, fmt, getSite } from '../../lib/content';
+const albums = await getAlbums();
+const site = await getSite();
+const years = [...new Set(albums.map((a) => a.date.slice(0, 4)))];
+---
+<Layout title="Галерия" active="gallery" description="Снимки от събитията на ONA Club във Варна.">
+  <section class="wrap top">
+    <span class="eyebrow">Моменти от минали събития</span>
+    <h1 class="ev big-title">Галерия</h1>
+    <p class="lead">Открий себе си и ни отбележи в Instagram <a href={`https://www.instagram.com/${site.instagram}/`} rel="noopener"><strong>@{site.instagram}</strong></a>.</p>
+    {years.length > 1 && (
+      <div class="chips" role="group" aria-label="Година">
+        <button type="button" class="chip" aria-pressed="true" data-year="all">Всички</button>
+        {years.map((y) => <button type="button" class="chip" aria-pressed="false" data-year={y}>{y}</button>)}
+      </div>
+    )}
+  </section>
+  <section class="wrap section pt0">
+    <div class="albums">
+      {albums.map((a) => (
+        <a href={`/galeriya/${a.slug}`} class="card album" data-year={a.date.slice(0, 4)}>
+          <Photo src={a.cover || a.photos[0]?.image} ratio="4 / 3" alt="" />
+          <div class="pad">
+            <span class="meta">{fmt.day(a.date)} {fmt.month(a.date)} {a.date.slice(0, 4)}{a.venue && ` · ${a.venue}`}</span>
+            <h2 class="ev">{a.title}</h2>
+            <span class="count">{a.photos.length > 0 ? `${a.photos.length} снимки →` : 'Снимките идват скоро'}</span>
+          </div>
+        </a>
+      ))}
+    </div>
+    <p class="next"><a href="/sabitiya" class="btn btn-red btn-lg">Не пропускай следващото</a></p>
+  </section>
+</Layout>
+<script>
+  const chips = document.querySelectorAll<HTMLButtonElement>('[data-year].chip');
+  chips.forEach((b) => b.addEventListener('click', () => {
+    chips.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    document.querySelectorAll<HTMLElement>('.album').forEach((a) => { a.hidden = b.dataset.year !== 'all' && a.dataset.year !== b.dataset.year; });
+  }));
+</script>
+<style>
+  .top { padding-top: 56px; padding-bottom: 32px; display: flex; flex-direction: column; gap: 12px; }
+  .big-title { font-size: clamp(52px, 8vw, 96px); }
+  .lead { font-size: 18px; }
+  .chips { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 8px; }
+  .pt0 { padding-top: 0; }
+  .albums { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 24px; }
+  .pad { padding: 20px 22px; display: flex; flex-direction: column; gap: 6px; }
+  .meta { font-size: 13px; font-weight: 700; color: var(--red-soft); }
+  h2 { font-size: 28px; }
+  .count { font-weight: 700; font-size: 14px; }
+  .next { text-align: center; margin-top: 40px; }
+  @media (max-width: 720px) { .top { padding-top: 24px; } .albums { grid-template-columns: 1fr; } .next .btn { width: 100%; } }
+</style>

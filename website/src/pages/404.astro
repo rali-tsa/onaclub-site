@@ -1,0 +1,21 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+<Layout title="Няма такава страница" noindex>
+  <section class="wrap box-wrap">
+    <div class="box">
+      <div class="big n">404</div>
+      <h1 class="ev">Тази страница си тръгна по-рано от партито</h1>
+      <p>Може би е в календара?</p>
+      <div class="btns"><a href="/" class="btn btn-white">Към началото</a><a href="/sabitiya" class="btn btn-line">Събития</a></div>
+    </div>
+  </section>
+</Layout>
+<style>
+  .box-wrap { padding: 80px 16px; display: flex; justify-content: center; }
+  .box { background: var(--red); color: #fff; border-radius: 28px; padding: 56px 32px; max-width: 720px; width: 100%; text-align: center; display: flex; flex-direction: column; gap: 16px; align-items: center; }
+  .n { font-size: 140px; line-height: .9; }
+  h1 { font-size: 36px; }
+  p { color: var(--pink-pale); }
+  .btns { width: 100%; display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
+</style>
