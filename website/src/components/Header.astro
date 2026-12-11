@@ -5,14 +5,17 @@ const { active = '', home = false } = Astro.props;
 const site = await getSite();
 const upcoming = await getUpcoming();
 let bar: { text: string; link?: string } | null = null;
+// Без ръчно съобщение лентата сама избира следващото събитие в браузъра (date-refresh.ts).
+let barEvents: { date: string; text: string; link: string }[] = [];
 if (site.announcement?.active && site.announcement.text) {
   bar = { text: site.announcement.text, link: site.announcement.link || undefined };
 } else if (upcoming[0]) {
-  const e = upcoming[0];
-  bar = {
+  barEvents = upcoming.slice(0, 12).map((e) => ({
+    date: e.date,
     text: `Следващото събитие: ${e.title}${e.dateToBeConfirmed ? '' : ` · ${fmt.day(e.date)} ${fmt.month(e.date)}`}`,
     link: `/sabitiya/${e.slug}`,
-  };
+  }));
+  bar = { text: barEvents[0].text, link: barEvents[0].link };
 }
 const nav = [
   { id: 'events', label: 'Събития', href: '/sabitiya' },
@@ -22,8 +25,8 @@ const nav = [
 ];
 ---
 {bar && (
-  <div class="bar">
-    {bar.text}{bar.link && <> <a href={bar.link}>Виж →</a></>}
+  <div class="bar" data-bar-events={barEvents.length ? JSON.stringify(barEvents) : undefined}>
+    <span data-bar-text>{bar.text}</span>{bar.link && <> <a href={bar.link} data-bar-link>Виж →</a></>}
   </div>
 )}
 <header class="hdr">

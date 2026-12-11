@@ -42,12 +42,12 @@ const jsonLd = {
 ---
 <Layout title={e.title} description={e.shortDescription || undefined} image={e.cover} active="events">
   <script type="application/ld+json" slot="head" set:html={JSON.stringify(jsonLd)} />
-  <section class="wrap ev-top">
+  <section class="wrap ev-top" data-event-page data-date={e.date}>
     <a href="/sabitiya" class="back">← Всички събития</a>
     <div class="ev-grid">
       <Photo src={e.cover} ratio="4 / 5" class="cover" alt={e.title} eager />
       <div class="info">
-        <div class="tags"><span class="tag">{e.categoryLabel}</span>{isPast && <span class="tag">Отминало</span>}</div>
+        <div class="tags"><span class="tag">{e.categoryLabel}</span><span class="tag" data-past-tag hidden={!isPast}>Отминало</span></div>
         <h1 class="ev title">{e.title}</h1>
         {e.shortDescription && <p class="lead">{e.shortDescription}</p>}
         <div class="facts">
@@ -56,7 +56,7 @@ const jsonLd = {
           {e.dressCode && <div class="wide"><div class="k">ДРЕСКОД</div><div class="v">{e.dressCode}</div></div>}
         </div>
         {!isPast && (
-          <div class="cta">
+          <div class="cta" data-upcoming-only>
             <a href={ctaHref} class="btn btn-red btn-lg" data-ticket={cta.kind === 'ticket' ? '' : undefined} data-remind={cta.kind === 'remind' ? '' : undefined}>{cta.label}</a>
             <a href={`/sabitiya/${e.slug}.ics`} class="btn btn-line btn-lg">Добави в календара</a>
           </div>
@@ -92,14 +92,14 @@ const jsonLd = {
   )}
 
   {rec.length > 0 && (
-    <section class="wrap section pt0">
+    <section class="wrap section pt0" data-hide-empty>
       <h2 class="ev h2s">Може да ти хареса още</h2>
       <div class="rgrid">{rec.map((r) => <EventCard e={r} />)}</div>
     </section>
   )}
 
   {!isPast && (
-    <div class="sticky">
+    <div class="sticky" data-upcoming-only>
       <span>{e.dateToBeConfirmed ? 'Датата предстои' : `${fmt.day(e.date)} ${fmt.month(e.date)}`}{e.startTime && ` · ${e.startTime}`}</span>
       <a href={ctaHref} class="btn btn-red" data-ticket={cta.kind === 'ticket' ? '' : undefined} data-remind={cta.kind === 'remind' ? '' : undefined}>{cta.label}</a>
     </div>

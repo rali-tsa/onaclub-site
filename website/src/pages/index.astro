@@ -8,6 +8,10 @@ const home = (await reader.singletons.home.read())!;
 const upcoming = await getUpcoming();
 const featured = nextFeatured(upcoming);
 const nextFour = upcoming.filter((e) => e !== featured).slice(0, 4);
+// Още кандидати: ако някое събитие мине, браузърът показва следващите (date-refresh.ts).
+const featCandidates = upcoming.slice(0, 12);
+if (featured && !featCandidates.includes(featured)) featCandidates.push(featured);
+const nfCandidates = upcoming.slice(0, 12);
 const albums = await getAlbums();
 const galleryPhotos = albums
   .filter((a) => a.showOnHome)
@@ -23,8 +27,6 @@ const testimonials = (await reader.collections.testimonials.all())
   .map((t) => t.entry)
   .sort((a, b) => (a.order ?? 0) - (b.order ?? 0));
 const partners = (await reader.collections.partners.all()).map((p) => p.entry).sort((a, b) => (a.order ?? 0) - (b.order ?? 0));
-const fCta = featured ? ctaFor(featured) : null;
-const fDays = featured && !featured.dateToBeConfirmed ? daysUntil(featured.date) : null;
 ---
 <Layout title="Начало" home>
   <section class="wrap hero">
@@ -48,31 +50,35 @@ const fDays = featured && !featured.dateToBeConfirmed ? daysUntil(featured.date)
     <div class="marquee" aria-hidden="true"><div class="track"><p class="head">{marqueeText} ✦&nbsp;</p><p class="head">{marqueeText} ✦&nbsp;</p></div></div>
   )}
 
-  {featured && fCta && (
-    <section class="wrap section">
+  {featCandidates.map((f) => {
+    const fCta = ctaFor(f);
+    const fDays = f.dateToBeConfirmed ? null : daysUntil(f.date);
+    return (
+    <section class="wrap section" data-feat data-slug={f.slug} data-date={f.date} data-featured={f.featured ? '1' : undefined} hidden={f !== featured}>
       <div class="feat card">
-        <a href={`/sabitiya/${featured.slug}`} class="feat-pic" tabindex="-1" aria-hidden="true"><Photo src={featured.cover} /></a>
+        <a href={`/sabitiya/${f.slug}`} class="feat-pic" tabindex="-1" aria-hidden="true"><Photo src={f.cover} /></a>
         <div class="feat-txt">
-          <span class="eyebrow" data-days={featured.dateToBeConfirmed ? undefined : featured.date}>
+          <span class="eyebrow" data-days={f.dateToBeConfirmed ? undefined : f.date}>
             Следващото събитие{fDays !== null && fDays > 0 && ` · остават ${fDays} ${fDays === 1 ? 'ден' : 'дни'}`}{fDays === 0 && ' · днес'}
           </span>
-          <h2 class="ev feat-title"><a href={`/sabitiya/${featured.slug}`}>{featured.title}</a></h2>
-          {featured.shortDescription && <p>{featured.shortDescription}</p>}
-          <p class="meta">{featured.dateToBeConfirmed ? 'Датата предстои' : fmt.longNoYear(featured.date)} · {eventTimeLabel(featured)}{featured.venue && ` · ${featured.venue}`}</p>
+          <h2 class="ev feat-title"><a href={`/sabitiya/${f.slug}`}>{f.title}</a></h2>
+          {f.shortDescription && <p>{f.shortDescription}</p>}
+          <p class="meta">{f.dateToBeConfirmed ? 'Датата предстои' : fmt.longNoYear(f.date)} · {eventTimeLabel(featured)}{f.venue && ` · ${f.venue}`}</p>
           <div class="btns">
-            <a href={fCta.kind === 'remind' ? `/sabitiya/${featured.slug}` : featured.ticketUrl || '/kontakti'} class="btn btn-red"
+            <a href={fCta.kind === 'remind' ? `/sabitiya/${f.slug}` : f.ticketUrl || '/kontakti'} class="btn btn-red"
                data-ticket={fCta.kind === 'ticket' ? '' : undefined} data-remind={fCta.kind === 'remind' ? '' : undefined}>{fCta.label}</a>
-            <a href={`/sabitiya/${featured.slug}`} class="btn btn-line">Научи повече</a>
+            <a href={`/sabitiya/${f.slug}`} class="btn btn-line">Научи повече</a>
           </div>
         </div>
       </div>
     </section>
-  )}
+    );
+  })}
 
   {nextFour.length > 0 && (
-    <section class="wrap section pt0">
+    <section class="wrap section pt0" data-next-four data-hide-empty>
       <div class="sec-head">{home.upcomingTitle && <h2 class="head h2">{home.upcomingTitle}</h2>}<a href="/sabitiya" class="more">Целият календар →</a></div>
-      <div class="grid4">{nextFour.map((e) => <EventCard e={e} />)}</div>
+      <div class="grid4">{nfCandidates.map((e) => <div class="nf" data-slug={e.slug} hidden={!nextFour.includes(e)}><EventCard e={e} /></div>)}</div>
     </section>
   )}
 
@@ -139,17 +145,6 @@ const fDays = featured && !featured.dateToBeConfirmed ? daysUntil(featured.date)
   )}
 </Layout>
 
-<script>
-  // Обновява „остават X дни“ всеки ден, без нужда от нов билд
-  const el = document.querySelector<HTMLElement>('[data-days]');
-  if (el) {
-    const iso = el.dataset.days!;
-    const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Sofia' }).format(new Date());
-    const toUTC = (s: string) => { const [y, m, d] = s.split('-').map(Number); return Date.UTC(y, m - 1, d); };
-    const n = Math.round((toUTC(iso) - toUTC(today)) / 86400000);
-    el.textContent = n > 0 ? `Следващото събитие · остават ${n} ${n === 1 ? 'ден' : 'дни'}` : n === 0 ? 'Следващото събитие · днес' : 'Следващото събитие';
-  }
-</script>
 
 <style>
   /* Горната част (до розовата лента с темите) се побира в екрана на компютър:
@@ -171,6 +166,8 @@ const fDays = featured && !featured.dateToBeConfirmed ? daysUntil(featured.date)
   .track { display: flex; width: max-content; animation: slide 90s linear infinite; }
   @keyframes slide { to { transform: translateX(-50%); } }
   .pt0 { padding-top: 0; }
+  .nf { display: contents; }
+  .nf[hidden] { display: none; }
   .feat { flex-direction: row; flex-wrap: wrap; }
   .feat-pic { flex: 1 1 460px; display: block; }
   .feat-pic :global(.ph) { height: 100%; min-height: 340px; }

@@ -180,7 +180,7 @@ The whole structure. It matches the approved mockups and all of section 2.
 | Forms | Netlify Forms: `kontakt`, `partnyorstvo` | Recommended |
 | Newsletter | `/api/subscribe` → Google Apps Script → Google Sheet "Абонати", double opt-in by email | **Fixed for now**: she wants emails in Google Sheets |
 | Weekly email | `/sabitiya/rss.xml` feeds an RSS campaign in MailerLite or Brevo. `/events.json` is also available. | Recommended |
-| Daily refresh | `netlify/functions/daily-rebuild.mts` calls a build hook at 03:00 UTC (05:00 Sofia), so "past" and "остават X дни" stay right | Recommended |
+| Daily refresh | **Removed (Ralitsa, 11 Dec 2026).** No scheduled rebuilds: Netlify's free plan has 300 credits a month and each production deploy costs 15. `src/lib/date-refresh.ts` corrects the date-dependent parts in the browser instead: top bar, featured event, „Какво следва“, recommendations, „остават X дни“, season, and the CTA on past event pages. The „Минали събития“ section, feeds and `.ics` only update on the next CMS change. | **Fixed** |
 | Calendar | `/sabitiya.ics` and per-event `.ics` | In place |
 | Analytics | Optional Plausible (no cookies) via `PUBLIC_PLAUSIBLE_DOMAIN` | Recommended; ask her |
 | Environment variables | Listed in `website/.env.example` | |
@@ -225,7 +225,7 @@ The plain-language steps are in `website/README.md`, sections 3–6. In short:
 1. **GitHub.** **You:** create a private repository (e.g. `onaclub-site`) and give Claude the address. **Claude:** pushes the main folder (not only `website/`).
 2. **Netlify.** **You:** sign up with GitHub and import the repository. The root `netlify.toml` sets everything. Deploy to the temporary `*.netlify.app` address first and review it there.
 3. **Google Sheet.** **You:** create the Sheet and paste `Code.gs` (Extensions → Apps Script), deploy it as a web app, and add the daily `cleanupUnconfirmed` trigger. **Claude:** guides her and sets `APPS_SCRIPT_URL` and `APPS_SCRIPT_SECRET` in Netlify. Test a real signup end to end: row added, confirmation email, confirmed, unsubscribed.
-4. **Daily rebuild.** Create a build hook and set `BUILD_HOOK_URL`.
+4. ~~Daily rebuild~~: removed. Do not add a build hook or scheduled function. ONA Club gets its own free Netlify account, separate from Ralitsa's other site.
 5. **Online editing (optional).** Set `PUBLIC_KEYSTATIC_GITHUB_REPO`, create the Keystatic GitHub App, and invite Kalina as a collaborator.
 6. **Domain.** Only after her approval of the temporary address: add onaclub.bg in Netlify and change DNS at the registrar.
 7. **Weekly email.** An RSS campaign in MailerLite or Brevo from `https://onaclub.bg/sabitiya/rss.xml`.

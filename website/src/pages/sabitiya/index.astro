@@ -32,7 +32,7 @@ const pastAlbum = (title: string) => albums.find((a) => a.title === title);
 ---
 <Layout title="Събития" active="events" description="Календар на събитията на ONA Club във Варна: партита, брънчове, книжен клуб и работилници.">
   <section class="wrap top">
-    <span class="eyebrow">Варна · Сезон {seasonLabel()}</span>
+    <span class="eyebrow">Варна · Сезон <span data-season>{seasonLabel()}</span></span>
     <h1 class="ev big-title">Събития</h1>
     {site.eventsIntro && <p class="lead">{site.eventsIntro}</p>}
     <div class="controls">
@@ -48,9 +48,9 @@ const pastAlbum = (title: string) => albums.find((a) => a.title === title);
   </section>
 
   <section class="wrap" data-pane="list">
-    {upcoming.length === 0 && <p class="empty">Новите събития идват скоро. Абонирай се за бюлетина най-долу и ще научиш първа.</p>}
+    <p class="empty" data-empty-msg hidden={upcoming.length > 0}>Новите събития идват скоро. Абонирай се за бюлетина най-долу и ще научиш първа.</p>
     {[...groups.entries()].map(([k, list]) => (
-      <div class="month-group">
+      <div class="month-group" data-hide-empty>
         <h2 class="ev mh">{fmt.monthYear(`${k}-01`)}</h2>
         <div class="rows">{list.map((e) => <EventCard e={e} layout="row" />)}</div>
       </div>
