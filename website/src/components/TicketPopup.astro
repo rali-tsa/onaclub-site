@@ -1,5 +1,6 @@
 ---
-import { getAlbums } from '../lib/content';
+import { getAlbums, getSite } from '../lib/content';
+const pop = (await getSite()).popup;
 // Снимка в поп-ъпа: корицата на последния албум със снимка
 const albums = await getAlbums();
 const photo = albums.find((a) => a.cover)?.cover ?? null;
@@ -8,13 +9,10 @@ const photo = albums.find((a) => a.cover)?.cover ?? null;
   <div class="ph pop-photo">{photo && <img src={photo} alt="" loading="lazy" />}</div>
   <button type="button" class="x" data-close aria-label="Затвори">×</button>
   <form class="body" data-source="popup" novalidate>
-    <span class="eyebrow">Бюлетинът на ONA Club</span>
-    <h2 id="pop-title" class="head">Научавай <em>първа</em> за всяко събитие</h2>
-    <p>Новите събития идват първо в пощата ти, преди да ги обявим в Instagram.</p>
-    <ul>
-      <li>Първа виждаш новите дати и си взимаш билет преди всички.</li>
-      <li>Ранните билети често са по-изгодни, така че си струва да си навреме.</li>
-      <li>И от време на време малки изненади само за абонати.</li>
+    {pop.eyebrow && <span class="eyebrow">{pop.eyebrow}</span>}
+    <h2 id="pop-title" class="head">{pop.titleStart} {pop.titleAccent && <em>{pop.titleAccent}</em>} {pop.titleEnd}</h2>
+    {pop.text && <p>{pop.text}</p>}
+    <ul>{pop.bullets.map((b) => <li>{b}</li>)}
     </ul>
     <label for="pop-email" class="sr-only">Твоят имейл</label>
     <input id="pop-email" class="input" name="email" type="email" autocomplete="email" required placeholder="Твоят имейл" />

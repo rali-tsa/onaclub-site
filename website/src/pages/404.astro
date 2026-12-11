@@ -1,12 +1,14 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import { reader } from '../lib/content';
+const m = (await reader.singletons.messages.read())!;
 ---
 <Layout title="Няма такава страница" noindex>
   <section class="wrap box-wrap">
     <div class="box">
       <div class="big n">404</div>
-      <h1 class="ev">Тази страница си тръгна по-рано от партито</h1>
-      <p>Може би е в календара?</p>
+      <h1 class="ev">{m.notFoundTitle || 'Няма такава страница'}</h1>
+      {m.notFoundText && <p>{m.notFoundText}</p>}
       <div class="btns"><a href="/" class="btn btn-white">Към началото</a><a href="/sabitiya" class="btn btn-line">Събития</a></div>
     </div>
   </section>

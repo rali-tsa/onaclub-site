@@ -20,4 +20,9 @@ const { title, updated } = Astro.props;
   .legal :global(ul) { padding-left: 22px; margin: 0 0 12px; }
   .legal :global(table) { border-collapse: collapse; width: 100%; font-size: 15px; margin-bottom: 16px; background: #fff; border-radius: 12px; overflow: hidden; }
   .legal :global(th), .legal :global(td) { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  @media (max-width: 720px) {
+    /* Wide tables scroll inside themselves instead of widening the page. */
+    .legal :global(table) { display: block; overflow-x: auto; font-size: 14px; }
+    .legal :global(th), .legal :global(td) { min-width: 140px; }
+  }
 </style>

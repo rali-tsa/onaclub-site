@@ -1,11 +1,13 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import { reader } from '../lib/content';
+const m = (await reader.singletons.messages.read())!;
 ---
 <Layout title="Съобщението е изпратено" noindex>
   <section class="wrap box-wrap">
     <div class="box">
-      <h1 class="ev">Получихме съобщението ти!</h1>
-      <p>Ще ти отговорим възможно най-скоро.</p>
+      <h1 class="ev">{m.sentTitle}</h1>
+      {m.sentText && <p>{m.sentText}</p>}
       <a href="/sabitiya" class="btn btn-red">Виж предстоящите събития</a>
     </div>
   </section>

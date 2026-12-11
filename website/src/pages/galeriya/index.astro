@@ -10,7 +10,7 @@ const years = [...new Set(albums.map((a) => a.date.slice(0, 4)))];
   <section class="wrap top">
     <span class="eyebrow">Моменти от минали събития</span>
     <h1 class="ev big-title">Галерия</h1>
-    <p class="lead">Открий себе си и ни отбележи в Instagram <a href={`https://www.instagram.com/${site.instagram}/`} rel="noopener"><strong>@{site.instagram}</strong></a>.</p>
+    <p class="lead">{site.galleryIntro && `${site.galleryIntro} `}<a href={`https://www.instagram.com/${site.instagram}/`} rel="noopener"><strong>@{site.instagram}</strong></a>.</p>
     {years.length > 1 && (
       <div class="chips" role="group" aria-label="Година">
         <button type="button" class="chip" aria-pressed="true" data-year="all">Всички</button>

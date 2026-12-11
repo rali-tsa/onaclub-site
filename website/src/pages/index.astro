@@ -69,13 +69,13 @@ const fDays = featured && !featured.dateToBeConfirmed ? daysUntil(featured.date)
 
   {nextFour.length > 0 && (
     <section class="wrap section pt0">
-      <div class="sec-head"><h2 class="head h2">Какво следва</h2><a href="/sabitiya" class="more">Целият календар →</a></div>
+      <div class="sec-head">{home.upcomingTitle && <h2 class="head h2">{home.upcomingTitle}</h2>}<a href="/sabitiya" class="more">Целият календар →</a></div>
       <div class="grid4">{nextFour.map((e) => <EventCard e={e} />)}</div>
     </section>
   )}
 
   <section class="wrap section pt0">
-    <h2 class="head h2 mb">Не просто парти. <em>Преживяване.</em></h2>
+    <h2 class="head h2 mb">{home.experiencesTitle} {home.experiencesAccent && <em>{home.experiencesAccent}</em>}</h2>
     <div class="grid3">
       {home.experiences.map((x) => (
         <div class="card">
@@ -90,10 +90,10 @@ const fDays = featured && !featured.dateToBeConfirmed ? daysUntil(featured.date)
     <div class="wrap founder-in">
       <Photo src={home.founderPhoto} ratio="4 / 5" class="founder-pic" />
       <div class="founder-txt">
-        <span class="eyebrow">Създателката на ONA Club</span>
+        {home.founderLabel && <span class="eyebrow">{home.founderLabel}</span>}
         <h2 class="head h1">{home.founderTitle} <em>{home.founderName}</em></h2>
         {home.founderQuote && <p class="quote">„{home.founderQuote}“</p>}
-        <span class="sign">Калина Георгиева</span>
+        {home.founderSignature && <span class="sign">{home.founderSignature}</span>}
         <a href="/za-nas" class="btn btn-line">Цялата история</a>
       </div>
     </div>
@@ -108,13 +108,13 @@ const fDays = featured && !featured.dateToBeConfirmed ? daysUntil(featured.date)
   )}
 
   <section class="wrap section">
-    <div class="sec-head"><h2 class="head h2">Така изглежда ONA Club</h2><a href="/galeriya" class="more">Към галерията →</a></div>
+    <div class="sec-head">{home.galleryTitle && <h2 class="head h2">{home.galleryTitle}</h2>}<a href="/galeriya" class="more">Към галерията →</a></div>
     <div class="mosaic">{galleryPhotos.map((p, i) => <Photo src={p.src} alt={p.alt} class={`m${i}`} />)}</div>
   </section>
 
   {testimonials.length > 0 && (
     <section class="wrap section pt0">
-      <h2 class="head h2 mb">Какво казват момичетата</h2>
+      {home.testimonialsTitle && <h2 class="head h2 mb">{home.testimonialsTitle}</h2>}
       <div class="grid3 fixed3">
         {testimonials.map((t) => (
           <figure class="quote-card"><span class="head qm" aria-hidden="true">“</span><blockquote>{t.text}</blockquote></figure>
@@ -125,7 +125,7 @@ const fDays = featured && !featured.dateToBeConfirmed ? daysUntil(featured.date)
 
   {partners.length > 0 && (
     <section class="wrap section pt0 partners">
-      <span class="eyebrow">С нас бяха</span>
+      {home.partnersLabel && <span class="eyebrow">{home.partnersLabel}</span>}
       <div class="logos">
         {partners.map((p) => {
           const inner = p.logo ? <img src={p.logo} alt={p.name} loading="lazy" /> : <span>{p.name}</span>;

@@ -9,7 +9,7 @@ const strip = albums.flatMap((a) => a.photos.map((p) => p.image)).filter(Boolean
 while (strip.length < 6) strip.push(null);
 const fp = [...about.founderPhotos]; while (fp.length < 2) fp.push(null);
 ---
-<Layout title="За нас" active="about" description="ONA Club е общност за момичета във Варна, създадена от Калина Георгиева.">
+<Layout title="За нас" active="about" description={`ONA Club е общност за момичета във Варна, създадена от ${about.founderName}.`}>
   <section class="wrap hero">
     <img src="/brand/ona-logo-red.png" alt="ONA Club" width="400" height="261" class="logo" />
     <h1 class="head h1">{about.title} <em>{about.titleAccent}</em>.</h1>
@@ -23,13 +23,13 @@ const fp = [...about.founderPhotos]; while (fp.length < 2) fp.push(null);
         <Photo src={fp[0]} ratio="1 / 1" /><Photo src={fp[1]} ratio="1 / 1" />
       </div>
       <div class="ftxt">
-        <span class="eyebrow">Създателката</span>
+        {about.founderLabel && <span class="eyebrow">{about.founderLabel}</span>}
         <h2 class="head h1">{about.founderName}</h2>
         {about.founderQuote && <p class="q">„{about.founderQuote}“</p>}
         {about.founderBio && about.founderBio.split(/\n\n+/).map((p) => <p>{p}</p>)}
         <span class="sign">{about.founderName.split(' ')[0]}</span>
         <div class="btns">
-          <a href="/kontakti" class="btn btn-red">Пиши на Калина</a>
+          <a href="/kontakti" class="btn btn-red">{about.contactButton || 'Пиши ни'}</a>
           <a href={`https://www.instagram.com/${site.instagram}/`} rel="noopener" class="btn btn-line">@{site.instagram}</a>
         </div>
       </div>
@@ -38,7 +38,7 @@ const fp = [...about.founderPhotos]; while (fp.length < 2) fp.push(null);
 
   {about.rules.length > 0 && (
     <section class="wrap section">
-      <h2 class="head h2 mb">Нашите правила</h2>
+      {about.rulesTitle && <h2 class="head h2 mb">{about.rulesTitle}</h2>}
       <div class="rules">
         {about.rules.map((r, i) => (
           <div class="rule"><span class="big n">{String(i + 1).padStart(2, '0')}</span><h3 class="head">{r.title}</h3><p>{r.text}</p></div>
@@ -50,7 +50,7 @@ const fp = [...about.founderPhotos]; while (fp.length < 2) fp.push(null);
   <section class="wrap section pt0">
     <div class="strip">{strip.map((s) => <Photo src={s} ratio="1 / 1" />)}</div>
     <div class="cta">
-      <h2 class="head h2">Ела на първото си събитие</h2>
+      {about.ctaTitle && <h2 class="head h2">{about.ctaTitle}</h2>}
       <a href="/sabitiya" class="btn btn-red btn-lg">Виж календара</a>
     </div>
   </section>

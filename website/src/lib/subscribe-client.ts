@@ -55,6 +55,7 @@ if (dialog) {
   const skip = dialog.querySelector<HTMLAnchorElement>('[data-skip]')!;
   const submitBtn = dialog.querySelector<HTMLButtonElement>('button[type=submit]')!;
   let target = '';
+  const isExternal = () => !!target && new URL(target, location.href).host !== location.host;
 
   const recentlyDismissed = () => {
     try { return Date.now() - Number(localStorage.getItem(DISMISS_KEY) || 0) < 3 * 86400000; } catch { return false; }
@@ -71,13 +72,15 @@ if (dialog) {
     submitBtn.textContent = target ? 'Абонирай ме и продължи към билетите' : 'Абонирай ме';
     skip.textContent = target ? 'Продължи без абонамент' : 'Не сега';
     skip.href = target || '#';
+    if (isExternal()) { skip.target = '_blank'; skip.rel = 'noopener'; } else skip.removeAttribute('target');
     setMsg(form, '');
     dialog.showModal();
   });
 
   skip.addEventListener('click', (ev) => {
     try { localStorage.setItem(DISMISS_KEY, String(Date.now())); } catch {}
-    if (!target) { ev.preventDefault(); dialog.close(); }
+    if (!target) ev.preventDefault();
+    dialog.close();
   });
   dialog.querySelector('[data-close]')?.addEventListener('click', () => {
     try { localStorage.setItem(DISMISS_KEY, String(Date.now())); } catch {}
@@ -91,6 +94,14 @@ if (dialog) {
     const r = await subscribe(form);
     submitBtn.removeAttribute('disabled');
     setMsg(form, r.message);
-    if (r.ok) setTimeout(() => { if (target) location.href = target; else dialog.close(); }, 1600);
+    if (r.ok) setTimeout(() => {
+      dialog.close();
+      // Билетите в нов таб. Ако браузърът го спре, отваряме ги в същия.
+      if (target && !isExternal()) location.href = target;
+      else if (target) {
+        const w = window.open(target, '_blank');
+        if (w) w.opener = null; else location.href = target;
+      }
+    }, 1600);
   });
 }

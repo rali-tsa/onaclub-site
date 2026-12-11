@@ -18,6 +18,24 @@ const categories = [
   { label: 'Друго', value: 'drugo' },
 ] as const;
 
+// Адрес в сайта от българско име: „Коледен брънч“ → koleden-branch (официалната транслитерация).
+const BG: Record<string, string> = {
+  а: 'a', б: 'b', в: 'v', г: 'g', д: 'd', е: 'e', ж: 'zh', з: 'z', и: 'i', й: 'y', к: 'k', л: 'l', м: 'm',
+  н: 'n', о: 'o', п: 'p', р: 'r', с: 's', т: 't', у: 'u', ф: 'f', х: 'h', ц: 'ts', ч: 'ch', ш: 'sh',
+  щ: 'sht', ъ: 'a', ь: 'y', ю: 'yu', я: 'ya',
+};
+const slugify = (name: string) =>
+  name
+    .toLowerCase()
+    .split('')
+    .map((c) => BG[c] ?? c)
+    .join('')
+    .normalize('NFKD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/&/g, ' and ')
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '');
+
 export default config({
   storage: githubRepo
     ? { kind: 'github', repo: githubRepo as `${string}/${string}`, pathPrefix: 'website' }
@@ -28,7 +46,7 @@ export default config({
       'Събития и снимки': ['events', 'albums'],
       'Съдържание на сайта': ['home', 'about', 'testimonials', 'faq'],
       Партньори: ['partners', 'partnersPage'],
-      Настройки: ['site'],
+      Настройки: ['site', 'messages'],
     },
   },
   collections: {
@@ -41,7 +59,7 @@ export default config({
       schema: {
         title: fields.slug({
           name: { label: 'Име на събитието', validation: { isRequired: true } },
-          slug: { label: 'Адрес в сайта', description: 'Попълва се сам от името.' },
+          slug: { label: 'Адрес в сайта', description: 'Попълва се сам от името.', generate: slugify },
         }),
         date: fields.date({ label: 'Дата', validation: { isRequired: true } }),
         dateToBeConfirmed: fields.checkbox({
@@ -107,7 +125,7 @@ export default config({
       format: { data: 'yaml' },
       columns: ['title', 'date'],
       schema: {
-        title: fields.slug({ name: { label: 'Име на албума', validation: { isRequired: true } } }),
+        title: fields.slug({ name: { label: 'Име на албума', validation: { isRequired: true } }, slug: { generate: slugify } }),
         date: fields.date({ label: 'Дата на събитието', validation: { isRequired: true } }),
         venue: fields.text({ label: 'Място (по желание)' }),
         photographer: fields.text({ label: 'Фотограф (по желание)', description: 'Празно = не се показва.' }),
@@ -129,7 +147,7 @@ export default config({
       path: 'src/content/testimonials/*',
       format: { data: 'yaml' },
       schema: {
-        label: fields.slug({ name: { label: 'Вътрешно име (не се показва)' } }),
+        label: fields.slug({ name: { label: 'Вътрешно име (не се показва)' }, slug: { generate: slugify } }),
         text: fields.text({ label: 'Отзив', multiline: true, validation: { isRequired: true } }),
         order: fields.integer({ label: 'Подредба (по-малкото е по-напред)', defaultValue: 10 }),
       },
@@ -141,7 +159,7 @@ export default config({
       path: 'src/content/partners/*',
       format: { data: 'yaml' },
       schema: {
-        name: fields.slug({ name: { label: 'Име', validation: { isRequired: true } } }),
+        name: fields.slug({ name: { label: 'Име', validation: { isRequired: true } }, slug: { generate: slugify } }),
         logo: fields.image({ label: 'Лого (PNG/SVG, прозрачен фон)', directory: 'public/images/partners', publicPath: '/images/partners/' }),
         url: fields.url({ label: 'Сайт (по желание)' }),
         order: fields.integer({ label: 'Подредба', defaultValue: 10 }),
@@ -172,6 +190,27 @@ export default config({
         ),
         footerTitle: fields.text({ label: 'Заглавие във футъра', defaultValue: 'Не изпускай следващото събитие' }),
         footerText: fields.text({ label: 'Текст под него', defaultValue: 'Нови дати и ранни билети, 1–2 пъти месечно.' }),
+        footerTagline: fields.text({ label: 'Текст под логото във футъра', defaultValue: 'Събития за момичета във Варна.' }),
+        eventsIntro: fields.text({ label: 'Страница „Събития“ – текст под заглавието', multiline: true }),
+        galleryIntro: fields.text({
+          label: 'Страница „Галерия“ – текст под заглавието',
+          description: 'След него сайтът добавя линк към Instagram профила.',
+          multiline: true,
+        }),
+        popup: fields.object(
+          {
+            eyebrow: fields.text({ label: 'Малък надпис горе', defaultValue: 'Бюлетинът на ONA Club' }),
+            titleStart: fields.text({ label: 'Заглавие – начало' }),
+            titleAccent: fields.text({ label: 'Заглавие – дума в курсив' }),
+            titleEnd: fields.text({ label: 'Заглавие – край' }),
+            text: fields.text({ label: 'Текст', multiline: true }),
+            bullets: fields.array(fields.text({ label: 'Ред' }), { label: 'Предимства', itemLabel: (p) => p.value }),
+          },
+          {
+            label: 'Прозорец при „Купи билет“',
+            description: 'Предлага бюлетина, преди да прати човека към билетите. Не обещавай „винаги по-евтино“.',
+          }
+        ),
       },
     }),
 
@@ -199,6 +238,14 @@ export default config({
         founderName: fields.text({ label: 'Калина – име (в курсив)', defaultValue: 'Калина' }),
         founderQuote: fields.text({ label: 'Калина – цитат', multiline: true }),
         founderPhoto: fields.image({ label: 'Калина – снимка', directory: 'public/images/home', publicPath: '/images/home/' }),
+        founderLabel: fields.text({ label: 'Калина – малък надпис над заглавието', defaultValue: 'Създателката на ONA Club' }),
+        founderSignature: fields.text({ label: 'Калина – подпис', defaultValue: 'Калина Георгиева' }),
+        upcomingTitle: fields.text({ label: 'Заглавие „Какво следва“', defaultValue: 'Какво следва' }),
+        experiencesTitle: fields.text({ label: 'Заглавие на картите', defaultValue: 'Не просто парти.' }),
+        experiencesAccent: fields.text({ label: 'Заглавие на картите – дума в курсив', defaultValue: 'Преживяване.' }),
+        galleryTitle: fields.text({ label: 'Заглавие на мозайката', defaultValue: 'Така изглежда ONA Club' }),
+        testimonialsTitle: fields.text({ label: 'Заглавие на отзивите', defaultValue: 'Какво казват момичетата' }),
+        partnersLabel: fields.text({ label: 'Надпис над логата на партньорите', defaultValue: 'С нас бяха' }),
         stats: fields.array(
           fields.object({ value: fields.text({ label: 'Число' }), label: fields.text({ label: 'Текст' }) }),
           { label: 'Розовата лента с числа', itemLabel: (p) => `${p.fields.value.value} ${p.fields.label.value}` }
@@ -225,6 +272,10 @@ export default config({
           fields.object({ title: fields.text({ label: 'Заглавие' }), text: fields.text({ label: 'Текст', multiline: true }) }),
           { label: 'Нашите правила', itemLabel: (p) => p.fields.title.value }
         ),
+        founderLabel: fields.text({ label: 'Малък надпис над името', defaultValue: 'Създателката' }),
+        contactButton: fields.text({ label: 'Бутон за писане', defaultValue: 'Пиши на Калина' }),
+        rulesTitle: fields.text({ label: 'Заглавие на правилата', defaultValue: 'Нашите правила' }),
+        ctaTitle: fields.text({ label: 'Заглавие най-долу', defaultValue: 'Ела на първото си събитие' }),
       },
     }),
 
@@ -238,6 +289,24 @@ export default config({
           fields.object({ q: fields.text({ label: 'Въпрос' }), a: fields.text({ label: 'Отговор', multiline: true }) }),
           { label: 'Въпроси', itemLabel: (p) => p.fields.q.value }
         ),
+      },
+    }),
+
+    messages: singleton({
+      label: 'Страници след формите',
+      path: 'src/content/settings/messages',
+      format: { data: 'yaml' },
+      schema: {
+        signupTitle: fields.text({ label: 'След записване за бюлетина – заглавие', defaultValue: 'Почти готово!' }),
+        signupText: fields.text({ label: 'След записване за бюлетина – текст', multiline: true }),
+        confirmedTitle: fields.text({ label: 'След потвърждение – заглавие', defaultValue: 'Вътре си!' }),
+        confirmedText: fields.text({ label: 'След потвърждение – текст', multiline: true }),
+        unsubscribedTitle: fields.text({ label: 'След отписване – заглавие', defaultValue: 'Отписахме те' }),
+        unsubscribedText: fields.text({ label: 'След отписване – текст', multiline: true }),
+        sentTitle: fields.text({ label: 'След формата за контакт – заглавие', defaultValue: 'Получихме съобщението ти!' }),
+        sentText: fields.text({ label: 'След формата за контакт – текст', multiline: true }),
+        notFoundTitle: fields.text({ label: 'Страница „няма такава“ (404) – заглавие' }),
+        notFoundText: fields.text({ label: 'Страница „няма такава“ (404) – текст' }),
       },
     }),
 

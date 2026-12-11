@@ -1,11 +1,13 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import { reader } from '../lib/content';
+const m = (await reader.singletons.messages.read())!;
 ---
 <Layout title="Отписване" noindex>
   <section class="wrap box-wrap">
     <div class="box">
-      <h1 class="ev">Отписахме те</h1>
-      <p>Няма да получаваш повече имейли от нас. Ако размислиш, вратата е винаги отворена.</p>
+      <h1 class="ev">{m.unsubscribedTitle}</h1>
+      {m.unsubscribedText && <p>{m.unsubscribedText}</p>}
       <a href="/#abonirane" class="btn btn-line">Абонирай се отново</a>
     </div>
   </section>

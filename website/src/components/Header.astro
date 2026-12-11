@@ -54,6 +54,12 @@ const nav = [
     b.setAttribute('aria-expanded', String(!open));
     n?.classList.toggle('open', !open);
   });
+  document.addEventListener('keydown', (ev) => {
+    if (ev.key !== 'Escape' || !b || b.getAttribute('aria-expanded') !== 'true') return;
+    b.setAttribute('aria-expanded', 'false');
+    n?.classList.remove('open');
+    b.focus();
+  });
 </script>
 
 <style>

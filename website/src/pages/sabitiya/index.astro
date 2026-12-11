@@ -2,8 +2,9 @@
 import Layout from '../../layouts/Layout.astro';
 import EventCard from '../../components/EventCard.astro';
 import Photo from '../../components/Photo.astro';
-import { getUpcoming, getPast, getAlbums, seasonLabel, fmt, CATEGORY_LABELS } from '../../lib/content';
+import { getSite, getUpcoming, getPast, getAlbums, seasonLabel, fmt, CATEGORY_LABELS } from '../../lib/content';
 
+const site = await getSite();
 const upcoming = await getUpcoming();
 const past = (await getPast()).slice(0, 4);
 const albums = await getAlbums();
@@ -33,7 +34,7 @@ const pastAlbum = (title: string) => albums.find((a) => a.title === title);
   <section class="wrap top">
     <span class="eyebrow">Варна · Сезон {seasonLabel()}</span>
     <h1 class="ev big-title">Събития</h1>
-    <p class="lead">Избери събитие и си запази място. Билетите често свършват по-бързо, отколкото очакваш.</p>
+    {site.eventsIntro && <p class="lead">{site.eventsIntro}</p>}
     <div class="controls">
       <div class="chips" role="group" aria-label="Филтър по тип">
         <button type="button" class="chip" aria-pressed="true" data-cat="all">Всички</button>

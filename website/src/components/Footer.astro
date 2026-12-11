@@ -16,7 +16,7 @@ const year = new Date().getFullYear();
     <div class="cols">
       <div class="brand">
         <img src="/brand/ona-logo-white.png" alt="ONA Club" width="92" height="60" loading="lazy" />
-        <p>Събития за момичета във Варна.</p>
+        {site.footerTagline && <p>{site.footerTagline}</p>}
       </div>
       <nav aria-label="Долна навигация" class="links">
         <a href="/sabitiya">Събития</a>

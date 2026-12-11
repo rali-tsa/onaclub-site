@@ -1,17 +1,19 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import { reader } from '../lib/content';
+const m = (await reader.singletons.messages.read())!;
 ---
 <Layout title="Благодарим" noindex>
   <section class="wrap box-wrap">
     <div class="box" id="pending">
       <div class="icon" aria-hidden="true">✉</div>
-      <h1 class="ev">Почти готово!</h1>
-      <p>Изпратихме ти имейл. Натисни линка в него, за да потвърдиш абонамента. Не го виждаш? Провери „Промоции“ или „Спам“.</p>
+      <h1 class="ev">{m.signupTitle}</h1>
+      {m.signupText && <p>{m.signupText}</p>}
     </div>
     <div class="box" id="confirmed" hidden>
       <div class="icon solid" aria-hidden="true">♥</div>
-      <h1 class="ev">Вътре си!</h1>
-      <p>Ще ти пишем, когато има нещо, което не бива да изпускаш.</p>
+      <h1 class="ev">{m.confirmedTitle}</h1>
+      {m.confirmedText && <p>{m.confirmedText}</p>}
       <a href="/sabitiya" class="btn btn-red">Виж предстоящите събития</a>
     </div>
   </section>
