@@ -3,6 +3,9 @@
   base = "website"
   command = "npm run build"
   publish = "dist"
+  # Publish only from main. Saves on the "chernova" (draft) branch and pull-request
+  # previews are skipped, so they cost no Netlify credits. Exit 0 = skip the build.
+  ignore = "[ \"$BRANCH\" != \"main\" ]"
 
 [build.environment]
   NODE_VERSION = "22"

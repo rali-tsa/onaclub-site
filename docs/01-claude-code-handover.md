@@ -226,7 +226,7 @@ The plain-language steps are in `website/README.md`, sections 3–6. In short:
 2. **Netlify.** **You:** sign up with GitHub and import the repository. The root `netlify.toml` sets everything. Deploy to the temporary `*.netlify.app` address first and review it there.
 3. **Google Sheet.** **You:** create the Sheet and paste `Code.gs` (Extensions → Apps Script), deploy it as a web app, and add the daily `cleanupUnconfirmed` trigger. **Claude:** guides her and sets `APPS_SCRIPT_URL` and `APPS_SCRIPT_SECRET` in Netlify. Test a real signup end to end: row added, confirmation email, confirmed, unsubscribed.
 4. ~~Daily rebuild~~: removed. Do not add a build hook or scheduled function. ONA Club gets its own free Netlify account, separate from Ralitsa's other site.
-5. **Online editing (optional).** Set `PUBLIC_KEYSTATIC_GITHUB_REPO`, create the Keystatic GitHub App, and invite Kalina as a collaborator.
+5. **Online editing (optional).** Set `PUBLIC_KEYSTATIC_GITHUB_REPO`, create the Keystatic GitHub App, and invite Kalina as a collaborator. **Draft workflow (Ralitsa, 12 Dec 2026):** Kalina edits, Ralitsa publishes once. Create branch `chernova`, make it the GitHub default branch so Keystatic saves there; Netlify production branch stays `main` (connect Netlify before switching the default, or set it explicitly). `netlify.toml` has `ignore` so non-main builds are skipped and cost no credits. Publishing = PR chernova → main, merge. Test this end to end before showing Kalina.
 6. **Domain.** Only after her approval of the temporary address: add onaclub.bg in Netlify and change DNS at the registrar.
 7. **Weekly email.** An RSS campaign in MailerLite or Brevo from `https://onaclub.bg/sabitiya/rss.xml`.
 
