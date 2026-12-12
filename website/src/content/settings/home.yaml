@@ -1,7 +1,11 @@
 heroTitle: Моменти, които помниш.
 heroAccent: Приятелки, които остават.
 heroText: ONA Club събира момичета във Варна на тематични партита, брънчове и работилници. Идваш сама, тръгваш си с нови приятелки.
-heroPhotos: []
+heroPhotos:
+  - /images/home/brunch-masi.webp
+  - /images/home/maskaren-bal-gosti.webp
+  - /images/home/maskaren-bal-tants.webp
+  - /images/home/sreshta-kafe.webp
 marquee:
   - K-pop
   - Хогуортс
