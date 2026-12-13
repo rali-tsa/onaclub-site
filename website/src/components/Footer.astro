@@ -36,6 +36,10 @@ const year = new Date().getFullYear();
       <a href="/poveritelnost">Поверителност</a>
       <a href="/biskvitki">Бисквитки</a>
       <a href="/usloviya">Общи условия</a>
+      <a class="credit" href="https://www.clickandcreatestudio.com" rel="noopener">
+        <span>Designed and built by</span>
+        <img src="/brand/click-create-studio-white.png" alt="Click &amp; Create Studio" width="400" height="103" loading="lazy" />
+      </a>
     </div>
   </div>
 </footer>
@@ -55,10 +59,14 @@ const year = new Date().getFullYear();
   .links { display: flex; flex-direction: column; gap: 10px; font-size: 15px; font-weight: 600; }
   .legal { display: flex; flex-wrap: wrap; gap: 18px; font-size: 13px; color: var(--pink-pale); border-top: 1px solid #c2474b; padding-top: 20px; }
   .legal a { color: var(--pink-pale); }
+  .legal .credit { margin-left: auto; display: inline-flex; align-items: center; gap: 10px; color: #fff; }
+  .legal .credit:hover { text-decoration: none; opacity: .85; }
+  .credit img { height: 36px; width: auto; display: block; }
   @media (max-width: 720px) {
     .ftr { padding-top: 40px; }
     .lead h2 { font-size: 34px; }
     .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
     .brand { grid-column: 1 / -1; }
+    .legal .credit { margin-left: 0; flex-basis: 100%; }
   }
 </style>
