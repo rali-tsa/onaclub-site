@@ -26,6 +26,8 @@ const fullTitle = home ? 'ONA Club – събития за момичета въ
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const ogImage = new URL(image || '/brand/ona-logo-red.png', Astro.site);
 const plausible = import.meta.env.PUBLIC_PLAUSIBLE_DOMAIN;
+// Draft preview (chernova--onaclub-site.netlify.app) must stay out of search engines.
+const isPreview = !!process.env.CONTEXT && process.env.CONTEXT !== 'production';
 ---
 <!doctype html>
 <html lang="bg">
@@ -35,7 +37,7 @@ const plausible = import.meta.env.PUBLIC_PLAUSIBLE_DOMAIN;
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
-    {noindex && <meta name="robots" content="noindex" />}
+    {(noindex || isPreview) && <meta name="robots" content="noindex" />}
     <meta name="theme-color" content="#A21216" />
     <link rel="icon" type="image/png" href="/favicon.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />

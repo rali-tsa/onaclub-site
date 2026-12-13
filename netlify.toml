@@ -3,9 +3,9 @@
   base = "website"
   command = "npm run build"
   publish = "dist"
-  # Publish only from main. Saves on the "chernova" (draft) branch and pull-request
-  # previews are skipped, so they cost no Netlify credits. Exit 0 = skip the build.
-  ignore = "[ \"$BRANCH\" != \"main\" ]"
+  # Build only main (the live site, 15 credits each) and chernova (the draft preview at
+  # chernova--onaclub-site.netlify.app; branch deploys cost no credits). Exit 0 = skip.
+  ignore = "[ \"$BRANCH\" != \"main\" ] && [ \"$BRANCH\" != \"chernova\" ]"
 
 [build.environment]
   NODE_VERSION = "22"
