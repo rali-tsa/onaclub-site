@@ -4,12 +4,13 @@ instagram: onaclub.bg
 tiktok: ona.club
 announcement:
   active: false
-  text: ''
-  link: ''
+  text: тест
 footerTitle: Не изпускай следващото събитие
 footerText: Нови дати и ранни билети, 1–2 пъти месечно.
 footerTagline: Събития за момичета във Варна.
-eventsIntro: Избери събитие и си запази място. Билетите често свършват по-бързо, отколкото очакваш.
+eventsIntro: >-
+  Избери събитие и си запази място. Билетите често свършват по-бързо, отколкото
+  очакваш.
 galleryIntro: Открий себе си и ни отбележи в Instagram
 popup:
   eyebrow: Бюлетинът на ONA Club
