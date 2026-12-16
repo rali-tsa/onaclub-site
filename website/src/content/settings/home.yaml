@@ -1,11 +1,13 @@
-heroTitle: Моменти, които помниш.
+heroTitle: Моменти, които помниш. а
 heroAccent: Приятелки, които остават.
-heroText: ONA Club събира момичета във Варна на тематични партита, брънчове и работилници. Идваш сама, тръгваш си с нови приятелки.
+heroText: >-
+  ONA Club събира момичета във Варна на тематични партита, брънчове и
+  работилници. Идваш сама, тръгваш си с нови приятелки.
 heroPhotos:
-  - /images/home/brunch-masi.webp
-  - /images/home/maskaren-bal-gosti.webp
-  - /images/home/maskaren-bal-tants.webp
-  - /images/home/sreshta-kafe.webp
+  - /images/home/heroPhotos/0.webp
+  - /images/home/heroPhotos/1.webp
+  - /images/home/heroPhotos/2.webp
+  - /images/home/heroPhotos/3.webp
 marquee:
   - K-pop
   - Хогуортс
@@ -16,21 +18,22 @@ marquee:
   - Vision board
 experiences:
   - title: Тематични партита
-    text: От K-pop до Хогуортс. Обличаме се в темата, танцуваме, играем и печелим награди.
+    text: >-
+      От K-pop до Хогуортс. Обличаме се в темата, танцуваме, играем и печелим
+      награди.
   - title: Брънчове и срещи
     text: Пижами, палачинки и разговори, които продължават дълго след края.
   - title: Работилници
-    text: Парфюми, vision boards, пилатес. Научаваме нещо ново и се запознаваме, без да се усетим.
+    text: >-
+      Парфюми, vision boards, пилатес. Научаваме нещо ново и се запознаваме, без
+      да се усетим.
 founderTitle: Здравей, аз съм
 founderName: Калина
-founderQuote: Създадох ONA Club, защото исках място, където момичетата във Варна да се запознават истински. Не през екрана, а на брънч по пижами, на дансинга или над купчина книги. Всяко събитие, което правим, е такова, на което аз самата бих искала да отида.
-stats:
-  - value: 300+
-    label: гости на едно K-pop парти
-  - value: 96%
-    label: от общността са жени
-  - value: 18–34
-    label: години, предимно от Варна
+founderQuote: >-
+  Създадох ONA Club, защото исках място, където момичетата във Варна да се
+  запознават истински. Не през екрана, а на брънч по пижами, на дансинга или над
+  купчина книги. Всяко събитие, което правим, е такова, на което аз самата бих
+  искала да отида.
 founderLabel: Създателката на ONA Club
 founderSignature: Калина Георгиева
 upcomingTitle: Какво следва
@@ -39,3 +42,10 @@ experiencesAccent: Преживяване.
 galleryTitle: Така изглежда ONA Club
 testimonialsTitle: Какво казват момичетата
 partnersLabel: С нас бяха
+stats:
+  - value: 300+
+    label: гости на едно K-pop парти
+  - value: 96%
+    label: от общността са жени
+  - value: 18–34
+    label: години, предимно от Варна
