@@ -99,3 +99,7 @@ export async function getAlbums() {
 export async function getSite() {
   return (await reader.singletons.site.read())!;
 }
+
+export async function getPet() {
+  return await reader.singletons.pet.read();
+}

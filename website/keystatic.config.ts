@@ -46,7 +46,7 @@ export default config({
       'Събития и снимки': ['events', 'albums'],
       'Съдържание на сайта': ['home', 'about', 'testimonials', 'faq'],
       Партньори: ['partners', 'partnersPage'],
-      Настройки: ['site', 'messages'],
+      Настройки: ['site', 'messages', 'pet'],
     },
   },
   collections: {
@@ -307,6 +307,49 @@ export default config({
         sentText: fields.text({ label: 'След формата за контакт – текст', multiline: true }),
         notFoundTitle: fields.text({ label: 'Страница „няма такава“ (404) – заглавие' }),
         notFoundText: fields.text({ label: 'Страница „няма такава“ (404) – текст' }),
+      },
+    }),
+
+    pet: singleton({
+      label: 'Неста (кученцето в сайта)',
+      path: 'src/content/settings/pet',
+      format: { data: 'yaml' },
+      schema: {
+        active: fields.checkbox({
+          label: 'Покажи Неста в сайта',
+          description: 'Махни отметката, за да я скриеш от всички страници.',
+          defaultValue: true,
+        }),
+        name: fields.text({ label: 'Име', defaultValue: 'Неста' }),
+        greeting: fields.text({
+          label: 'Поздрав, когато някой влезе в сайта',
+          description: 'Може да ползваш {име}.',
+          defaultValue: 'Здрасти! Аз съм {име}. Погали ме!',
+        }),
+        welcomeBack: fields.text({
+          label: 'Когато я повикат обратно, след като са я скрили',
+          defaultValue: 'О, хей ти! Липсваше ми.',
+        }),
+        phrases: fields.array(fields.text({ label: 'Фраза' }), {
+          label: 'Казва от време на време',
+          description: 'Може да ползваш {име}.',
+          itemLabel: (p) => p.value,
+        }),
+        petPhrases: fields.array(fields.text({ label: 'Фраза' }), {
+          label: 'Когато я погалят',
+          itemLabel: (p) => p.value,
+        }),
+        snackPhrases: fields.array(fields.text({ label: 'Фраза' }), {
+          label: 'След кокалче',
+          itemLabel: (p) => p.value,
+        }),
+        eventPhrase: fields.text({
+          label: 'Напомняне за следващото събитие (след 2 и повече дни)',
+          description: '{дни} = броят дни, {събитие} = името на събитието. Събитието се взима само от „Събития“, а балончето води към него.',
+          defaultValue: 'Остават {дни} дни до „{събитие}“! Ще дойдеш ли?',
+        }),
+        eventTomorrow: fields.text({ label: 'Напомняне, когато събитието е утре', defaultValue: 'Утре е „{събитие}“! Ще дойдеш ли?' }),
+        eventToday: fields.text({ label: 'Напомняне, когато събитието е днес', defaultValue: 'Днес е „{събитие}“! Ще дойдеш ли?' }),
       },
     }),
 

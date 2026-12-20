@@ -1,0 +1,156 @@
+---
+/**
+ * Неста – кученцето, което се разхожда най-долу на всяка страница.
+ * Всички текстове са в админ панела: Настройки → „Неста (кученцето в сайта)“.
+ * Напомнянията за събития се взимат сами от „Събития“.
+ * Логиката е в src/lib/pet.ts.
+ */
+import { getPet, getUpcoming } from '../lib/content';
+
+const pet = await getPet();
+const upcoming = pet?.active ? await getUpcoming() : [];
+const data = pet?.active
+  ? {
+      name: pet.name || 'Неста',
+      greeting: pet.greeting,
+      welcomeBack: pet.welcomeBack,
+      phrases: pet.phrases.filter(Boolean),
+      petPhrases: pet.petPhrases.filter(Boolean),
+      snackPhrases: pet.snackPhrases.filter(Boolean),
+      eventPhrase: pet.eventPhrase,
+      eventTomorrow: pet.eventTomorrow,
+      eventToday: pet.eventToday,
+      events: upcoming
+        .filter((e) => !e.dateToBeConfirmed)
+        .map((e) => ({ date: e.date, title: e.title, url: `/sabitiya/${e.slug}` })),
+    }
+  : null;
+const name = data?.name ?? '';
+---
+{data && (
+  <>
+    <script type="application/json" id="pet-data" set:html={JSON.stringify(data)} />
+    <div class="pet-stage" id="pet" data-pose="sit" hidden>
+      <svg viewBox="-1 -1 38 22" width="36" height="22" aria-hidden="true" class="pet-treat" id="pet-treat" hidden><g fill="#fff6ea" stroke="#a21216" stroke-width="3"><circle cx="7" cy="6" r="5"/><circle cx="7" cy="14" r="5"/><circle cx="29" cy="6" r="5"/><circle cx="29" cy="14" r="5"/><rect x="7" y="5" width="22" height="10"/></g><g fill="#fff6ea"><circle cx="7" cy="6" r="5"/><circle cx="7" cy="14" r="5"/><circle cx="29" cy="6" r="5"/><circle cx="29" cy="14" r="5"/><rect x="7" y="5" width="22" height="10"/></g><path d="M10 8 h14" stroke="#f4c2c9" stroke-width="2" stroke-linecap="round"/></svg>
+      <div class="pet-wrap" id="pet-wrap">
+        <a class="pet-bubble" id="pet-bubble"></a>
+        <button class="pet-body" id="pet-body" type="button" aria-label={`Погали ${name}`}>
+          <svg class="pet-svg" id="pet-svg" viewBox="0 -8 140 120" aria-hidden="true"></svg>
+        </button>
+        <div class="pet-tools">
+          <button class="pet-tool" id="pet-give" type="button" aria-label={`Дай кокалче на ${name}`} title="Дай кокалче">
+            <svg viewBox="-1 -1 38 22" width="26" height="16" aria-hidden="true"><g fill="#fff6ea" stroke="#a21216" stroke-width="3"><circle cx="7" cy="6" r="5"/><circle cx="7" cy="14" r="5"/><circle cx="29" cy="6" r="5"/><circle cx="29" cy="14" r="5"/><rect x="7" y="5" width="22" height="10"/></g><g fill="#fff6ea"><circle cx="7" cy="6" r="5"/><circle cx="7" cy="14" r="5"/><circle cx="29" cy="6" r="5"/><circle cx="29" cy="14" r="5"/><rect x="7" y="5" width="22" height="10"/></g><path d="M10 8 h14" stroke="#f4c2c9" stroke-width="2" stroke-linecap="round"/></svg>
+          </button>
+          <button class="pet-tool" id="pet-hide" type="button" aria-label={`Скрий ${name}`} title="Скрий">×</button>
+        </div>
+      </div>
+    </div>
+    <button class="pet-call" id="pet-call" type="button" hidden>
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="#a21216" aria-hidden="true"><ellipse cx="12" cy="16" rx="5" ry="4"/><circle cx="6" cy="10" r="2.2"/><circle cx="10" cy="6.5" r="2.2"/><circle cx="14" cy="6.5" r="2.2"/><circle cx="18" cy="10" r="2.2"/></svg>
+      <span>Повикай {name}</span>
+    </button>
+  </>
+)}
+
+<script>
+  import '../lib/pet';
+</script>
+
+<style is:global>
+/* ---------- Любимецът ---------- */
+  .pet-stage { position: fixed; left: 0; right: 0; bottom: 0; height: 0; z-index: 40; pointer-events: none; }
+  .pet-wrap { position: absolute; left: 0; bottom: 6px; width: 120px; pointer-events: auto; will-change: transform; }
+  .pet-body { display: block; width: 120px; padding: 0; border: 0; background: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  .pet-body:focus-visible { outline: 3px solid var(--red); outline-offset: 4px; border-radius: 16px; }
+  .pet-svg { display: block; width: 100%; height: auto; overflow: visible; filter: drop-shadow(0 2px 0 #fff) drop-shadow(0 -1px 0 #fff); }
+  .pet-stage.left .pet-svg { transform: scaleX(-1); }
+
+  .pet-bubble { position: absolute; bottom: calc(100% + 6px); left: 50%; transform: translateX(-50%); width: max-content; max-width: 230px;
+    background: #fff; color: var(--red); font-size: 14px; font-weight: 600; line-height: 1.35; padding: 10px 14px; border-radius: 16px;
+    box-shadow: 0 8px 24px rgba(162,18,22,.18); text-decoration: none; opacity: 0; transition: opacity .25s; pointer-events: none; }
+  .pet-bubble.show { opacity: 1; pointer-events: auto; }
+  .pet-bubble::after { content: ''; position: absolute; top: 100%; left: 50%; margin-left: -8px; border: 8px solid transparent; border-top-color: #fff; }
+  .pet-bubble.edge-l { left: 0; transform: none; } .pet-bubble.edge-l::after { left: 40px; }
+  .pet-bubble.edge-r { left: auto; right: 0; transform: none; } .pet-bubble.edge-r::after { left: auto; right: 32px; }
+  .pet-bubble[href] { text-decoration: underline; text-underline-offset: 3px; }
+  .pet-stage[hidden], .pet-stage [hidden], .pet-call[hidden] { display: none !important; }
+
+  .pet-tools { position: absolute; top: -4px; right: -46px; display: flex; flex-direction: column; gap: 6px; opacity: 0; transition: opacity .2s; pointer-events: none; }
+  .pet-wrap:hover .pet-tools, .pet-wrap:focus-within .pet-tools, .pet-wrap.tools-open .pet-tools { opacity: 1; pointer-events: auto; }
+  .pet-stage.left .pet-tools { right: auto; left: -46px; }
+  .pet-tool { width: 40px; height: 40px; border-radius: 999px; border: 2px solid var(--red); background: #fff; color: var(--red); cursor: pointer;
+    display: grid; place-items: center; font-size: 20px; font-weight: 700; padding: 0; }
+  .pet-tool:hover { background: var(--pink-pale); }
+  .pet-tool:focus-visible, .pet-call:focus-visible { outline: 3px solid var(--red); outline-offset: 3px; }
+
+  .pet-call { position: fixed; left: 14px; bottom: 14px; z-index: 40; display: flex; align-items: center; gap: 8px; border: 2px solid var(--red);
+    background: #fff; color: var(--red); font: 700 14px var(--font-body, Inter), system-ui, sans-serif; padding: 8px 14px 8px 10px; border-radius: 999px; cursor: pointer;
+    box-shadow: 0 6px 18px rgba(162,18,22,.2); }
+  .pet-call[hidden] { display: none; }
+
+  .pet-treat { position: absolute; bottom: 8px; width: 36px; height: 22px; pointer-events: none; transition: transform .4s, opacity .4s; }
+  .pet-treat.drop { animation: pet-drop .5s cubic-bezier(.3,1.6,.6,1); }
+  .pet-treat.gone { transform: scale(0); opacity: 0; }
+  @keyframes pet-drop { from { transform: translateY(-160px); } to { transform: translateY(0); } }
+
+  .pet-heart { position: absolute; width: 20px; height: 20px; pointer-events: none; animation: pet-heart 1.4s ease-out forwards; }
+  .pet-mark { position: fixed; z-index: 39; pointer-events: none; transform: translate(-50%, -50%); animation: pet-mark 1.2s ease-out forwards; }
+  @keyframes pet-mark { from { opacity: 1; scale: .6; } 30% { scale: 1.1; } to { opacity: 0; scale: 1; } }
+  @keyframes pet-heart { from { transform: translateY(0) scale(.6); opacity: 1; } to { transform: translateY(-80px) scale(1.2); opacity: 0; } }
+
+  /* Пози: какво се вижда */
+  .pet-stage .eyes-closed, .pet-stage .eyes-happy, .pet-stage .zzz, .pet-stage .tongue, .pet-stage .haunch, .pet-stage .bed { display: none; }
+  .pet-stage[data-pose="sleep"] .eyes-open, .pet-stage[data-pose="happy"] .eyes-open, .pet-stage[data-pose="eat"] .eyes-open { display: none; }
+  .pet-stage[data-pose="sleep"] .eyes-closed, .pet-stage[data-pose="eat"] .eyes-closed { display: inline; }
+  .pet-stage[data-pose="happy"] .eyes-happy, .pet-stage[data-pose="happy"] .tongue, .pet-stage[data-pose="sleep"] .zzz, .pet-stage[data-pose="sleep"] .bed, .pet-stage[data-pose="sit"] .haunch { display: inline; }
+  .pet-stage[data-pose="sleep"] .shadow { display: none; }
+
+  /* Движения */
+  .pet-stage .tail { transform-origin: 36px 60px; animation: pet-wag 1.2s ease-in-out infinite alternate; }
+  .pet-stage[data-pose="happy"] .tail { animation-duration: .18s; }
+  .pet-stage[data-pose="sleep"] .tail { animation: none; transform: rotate(-105deg); }
+  @keyframes pet-wag { from { transform: rotate(-12deg); } to { transform: rotate(14deg); } }
+
+  .pet-stage .leg { transform-box: fill-box; transform-origin: 50% 0; transition: transform .35s, opacity .2s; }
+  .pet-stage[data-pose="walk"] .leg-a { animation: pet-step .36s ease-in-out infinite alternate; }
+  .pet-stage[data-pose="walk"] .leg-b { animation: pet-step .36s ease-in-out infinite alternate-reverse; }
+  @keyframes pet-step { from { transform: rotate(-18deg); } to { transform: rotate(18deg); } }
+  .pet-stage[data-pose="walk"] .bodyall { animation: pet-bob .36s ease-in-out infinite alternate; }
+  @keyframes pet-bob { from { transform: translateY(0); } to { transform: translateY(-2px); } }
+
+  .pet-stage .bodyall { transform-origin: 92px 104px; transition: transform .35s; }
+  .pet-stage .head { transform-origin: 92px 60px; transition: transform .35s; }
+  /* Седи: задницата на земята, бедро отстрани, предните крака изправени, гледа напред */
+  .pet-stage[data-pose="sit"] .bodyall { transform: rotate(-22deg); }
+  .pet-stage[data-pose="sit"] .leg.back { opacity: 0; }
+  .pet-stage[data-pose="sit"] .leg.front { transform: rotate(22deg); }
+  .pet-stage[data-pose="sit"] .head { transform: rotate(16deg); }
+  /* Спи в легълцето */
+  .pet-stage[data-pose="sleep"] .bodyall { transform: translateY(10px); }
+  .pet-stage[data-pose="sleep"] .leg { transform: scaleY(.3); }
+  .pet-stage[data-pose="sleep"] .breathe { transform-box: fill-box; transform-origin: 50% 100%; animation: pet-breathe 2.6s ease-in-out infinite; }
+  @keyframes pet-breathe { 50% { transform: scaleY(1.05); } }
+  .pet-stage[data-pose="sleep"] .head { transform: translateY(8px) rotate(6deg); }
+  .pet-stage .zzz { animation: pet-zzz 2.4s ease-in-out infinite; }
+  /* Когато гледа наляво, цялата рисунка се обръща огледално – буквите z обръщаме обратно, за да се четат правилно */
+  .pet-stage.left .zzz { transform-box: fill-box; transform-origin: center; scale: -1 1; }
+  @keyframes pet-zzz { from { opacity: 0; transform: translate(0,6px); } 40% { opacity: 1; } to { opacity: 0; transform: translate(8px,-10px); } }
+  /* Радва се: остава на земята, върти се леко и маха бързо с опашка */
+  .pet-stage[data-pose="happy"] .bodyall { animation: pet-wiggle .3s ease-in-out infinite alternate; }
+  @keyframes pet-wiggle { from { transform: rotate(-2deg); } to { transform: rotate(2deg); } }
+  .pet-stage[data-pose="eat"] .head { animation: pet-munch .3s ease-in-out infinite alternate; }
+  @keyframes pet-munch { from { transform: rotate(26deg) translateY(8px); } to { transform: rotate(34deg) translateY(12px); } }
+  /* Блясък до медальона */
+  .pet-stage .sparkle { transform-box: fill-box; transform-origin: center; animation: pet-twinkle 1.8s ease-in-out infinite; }
+  @keyframes pet-twinkle { 0%, 100% { transform: scale(.3); opacity: .3; } 50% { transform: scale(1.15); opacity: 1; } }
+
+  @media (max-width: 600px) {
+    .pet-wrap, .pet-body { width: 88px; }
+    .pet-tools { right: -40px; } .pet-stage.left .pet-tools { left: -40px; }
+    .pet-tool { width: 36px; height: 36px; font-size: 18px; }
+    .pet-bubble { max-width: 200px; font-size: 13px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .pet-stage *, .pet-stage *::after { animation: none !important; transition: none !important; }
+  }
+</style>
