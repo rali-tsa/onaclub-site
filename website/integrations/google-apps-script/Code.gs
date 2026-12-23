@@ -9,7 +9,8 @@
  *      SITE_URL   = https://onaclub.bg
  * 4. Deploy → New deployment → Web app
  *      Execute as: Me   |   Who has access: Anyone
- *    Копирай URL-а на web app-а → това е APPS_SCRIPT_URL в Netlify.
+ *    Копирай URL-а на web app-а (завършва на /exec) → това е APPS_SCRIPT_URL в Netlify.
+ *    Добави същия URL и тук, в Script properties, като WEB_APP_URL (за линковете в имейлите).
  * 5. Triggers (часовникът вляво) → Add trigger → cleanupUnconfirmed, Time-driven, Day timer.
  */
 
@@ -29,7 +30,11 @@ function sheet_() {
 }
 function prop_(k) { return PropertiesService.getScriptProperties().getProperty(k); }
 function json_(o) { return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON); }
-function webAppUrl_() { return ScriptApp.getService().getUrl(); }
+/** Адресът на web app-а без Workspace частта (/a/домейн/), която може да иска вход в Google. */
+function webAppUrl_() {
+  return (prop_('WEB_APP_URL') || ScriptApp.getService().getUrl())
+    .replace(/\/a\/(macros\/[^/]+|[^/]+\/macros)\//, '/macros/');
+}
 
 function findRow_(col, value) {
   const sh = sheet_();
@@ -91,8 +96,10 @@ function doGet(e) {
     }
   }
   return HtmlService.createHtmlOutput(
-    '<meta charset="utf-8"><p style="font-family:sans-serif">Пренасочваме те… <a href="' + target + '" target="_top">Натисни тук</a>, ако не стане.</p>' +
-    '<script>window.top.location.href=' + JSON.stringify(target) + ';</script>'
+    '<meta charset="utf-8"><div style="font-family:Arial,sans-serif;text-align:center;padding:48px 24px">' +
+    '<p style="font-size:16px;margin:0 0 24px">Пренасочваме те… Ако не стане, натисни бутона.</p>' +
+    '<a href="' + target + '" target="_top" style="background:#A21216;color:#fff;text-decoration:none;font-weight:bold;padding:14px 28px;border-radius:999px;display:inline-block">Към ONA Club</a></div>' +
+    '<script>try{window.top.location.href=' + JSON.stringify(target) + ';}catch(e){}</script>'
   ).setTitle('ONA Club');
 }
 

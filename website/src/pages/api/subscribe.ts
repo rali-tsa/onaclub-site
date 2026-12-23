@@ -24,8 +24,8 @@ export const POST: APIRoute = async ({ request }) => {
   if (!EMAIL_RE.test(email) || email.length > 200) return json({ ok: false, error: 'email' }, 400);
   if (body.consent !== true) return json({ ok: false, error: 'consent' }, 400);
 
-  const url = import.meta.env.APPS_SCRIPT_URL ?? process.env.APPS_SCRIPT_URL;
-  const secret = import.meta.env.APPS_SCRIPT_SECRET ?? process.env.APPS_SCRIPT_SECRET;
+  const url = process.env.APPS_SCRIPT_URL;
+  const secret = process.env.APPS_SCRIPT_SECRET;
   if (!url || !secret) {
     console.error('APPS_SCRIPT_URL / APPS_SCRIPT_SECRET липсват');
     return json({ ok: false, error: 'not_configured' }, 500);

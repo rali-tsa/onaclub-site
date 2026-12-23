@@ -45,7 +45,7 @@ Everything in sections 2 and 3 is fixed.
 - The 6 testimonials in the seed content are real reviews from an Instagram post. Show them **without captions**: no name, no "guest", no event type.
 - Kalina is presented as **the founder**, with her photo, on the home page and the About page.
 - About page title: „Всяка приятелка някога е била непозната.“
-- Contact phone: +359 885 59 14 73. Instagram @onaclub.bg, TikTok @ona.club.
+- Contact phone: +359 885 59 14 73. Instagram @onaclub.bg, TikTok @onaclub.bg.
 - Partner reply promise: **3 working days**. The media kit download on `/partners` is approved.
 - Keep the "Нашите правила" block on the About page for now.
 

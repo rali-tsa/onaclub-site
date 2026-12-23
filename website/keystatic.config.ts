@@ -176,7 +176,7 @@ export default config({
         email: fields.text({ label: 'Имейл за контакт', defaultValue: 'hello@onaclub.bg' }),
         phone: fields.text({ label: 'Телефон' }),
         instagram: fields.text({ label: 'Instagram (без @)', defaultValue: 'onaclub.bg' }),
-        tiktok: fields.text({ label: 'TikTok (без @)', defaultValue: 'ona.club' }),
+        tiktok: fields.text({ label: 'TikTok (без @)', defaultValue: 'onaclub.bg' }),
         announcement: fields.object(
           {
             active: fields.checkbox({ label: 'Покажи специално съобщение вместо автоматичното' }),
