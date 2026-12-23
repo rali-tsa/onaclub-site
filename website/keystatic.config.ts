@@ -311,18 +311,18 @@ export default config({
     }),
 
     pet: singleton({
-      label: 'Неста (кученцето в сайта)',
+      label: 'Неста (кученцето на началната страница)',
       path: 'src/content/settings/pet',
       format: { data: 'yaml' },
       schema: {
         active: fields.checkbox({
-          label: 'Покажи Неста в сайта',
-          description: 'Махни отметката, за да я скриеш от всички страници.',
+          label: 'Покажи Неста на началната страница',
+          description: 'Махни отметката, за да я скриеш.',
           defaultValue: true,
         }),
         name: fields.text({ label: 'Име', defaultValue: 'Неста' }),
         greeting: fields.text({
-          label: 'Поздрав, когато някой влезе в сайта',
+          label: 'Поздрав, когато някой влезе в сайта през началната страница',
           description: 'Може да ползваш {име}.',
           defaultValue: 'Здрасти! Аз съм {име}. Погали ме!',
         }),

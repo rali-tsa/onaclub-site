@@ -88,18 +88,6 @@ function start(CFG) {
     if (treat.dataset.x) treat.style.left = treat.dataset.x + 'px';
   }
 
-  /* Ако долу на екрана има залепена лента (напр. „Купи билет“ на телефон), Неста стъпва върху нея. */
-  const lifts = [...document.querySelectorAll('[data-pet-lift]')];
-  function lift() {
-    let h = 0;
-    for (const el of lifts) {
-      if (!el.isConnected || !el.offsetHeight) continue;
-      const r = el.getBoundingClientRect();
-      if (r.top < innerHeight && r.bottom > innerHeight - 4) h = Math.max(h, innerHeight - r.top);
-    }
-    stage.style.bottom = h + 'px';
-  }
-
   function say(text, url) {
     if (!text) return;
     clearTimeout(bubbleTimer);
@@ -193,8 +181,7 @@ function start(CFG) {
   document.addEventListener('click', (e) => {
     if (stage.hidden || goingForTreat) return;
     if (e.target.closest('a, button, input, select, textarea, label, summary, dialog, [role="button"]')) return;
-    const floor = innerHeight - (parseFloat(stage.style.bottom) || 0);
-    if (e.clientY < floor - wrap.offsetHeight - 40 || e.clientY > floor) return;
+    if (e.clientY < innerHeight - wrap.offsetHeight - 40) return;
     lastTouch = Date.now();
     const mark = document.createElement('div');
     mark.className = 'pet-mark';
@@ -238,9 +225,7 @@ function start(CFG) {
   x = Math.min(maxX(), innerWidth * 0.62); place();
   setPose('sit', 4000);
   if (isHidden()) callBtn.hidden = false; else stage.hidden = false;
-  lift();
-  addEventListener('scroll', lift, { passive: true });
-  addEventListener('resize', () => { x = Math.min(x, maxX()); place(); lift(); });
+  addEventListener('resize', () => { x = Math.min(x, maxX()); place(); });
   let fromOutside = true;
   try { fromOutside = !document.referrer || new URL(document.referrer).origin !== location.origin; } catch {}
   setTimeout(() => {

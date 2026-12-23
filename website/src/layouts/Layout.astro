@@ -60,7 +60,7 @@ const isPreview = !!process.env.CONTEXT && process.env.CONTEXT !== 'production';
     <main id="main"><slot /></main>
     {!bare && <Footer />}
     <TicketPopup />
-    {!bare && <Pet />}
+    {home && <Pet />}
     <script>
       import '../lib/subscribe-client';
       import '../lib/external-links';

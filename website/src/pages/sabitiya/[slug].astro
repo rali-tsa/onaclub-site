@@ -99,7 +99,7 @@ const jsonLd = {
   )}
 
   {!isPast && (
-    <div class="sticky" data-upcoming-only data-pet-lift>
+    <div class="sticky" data-upcoming-only>
       <span>{e.dateToBeConfirmed ? 'Датата предстои' : `${fmt.day(e.date)} ${fmt.month(e.date)}`}{e.startTime && ` · ${e.startTime}`}</span>
       <a href={ctaHref} class="btn btn-red" data-ticket={cta.kind === 'ticket' ? '' : undefined} data-remind={cta.kind === 'remind' ? '' : undefined}>{cta.label}</a>
     </div>
