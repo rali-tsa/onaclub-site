@@ -61,6 +61,11 @@ export default config({
           name: { label: 'Име на събитието', validation: { isRequired: true } },
           slug: { label: 'Адрес в сайта', description: 'Попълва се сам от името.', generate: slugify },
         }),
+        confirmed: fields.checkbox({
+          label: 'Потвърдено: покажи на сайта',
+          description: 'Без отметка събитието е само в админ панела и не се вижда никъде в сайта.',
+          defaultValue: false,
+        }),
         date: fields.date({ label: 'Дата', validation: { isRequired: true } }),
         dateToBeConfirmed: fields.checkbox({
           label: 'Датата още не е потвърдена',

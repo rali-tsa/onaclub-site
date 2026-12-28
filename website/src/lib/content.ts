@@ -53,9 +53,11 @@ export function daysUntil(iso: string, from = todaySofia()) {
 
 export type EventItem = Awaited<ReturnType<typeof getEvents>>[number];
 
+/** Само потвърдените събития. Всички страници, фийдове и календари минават оттук, затова скритите не се виждат никъде. */
 export async function getEvents() {
   const all = await reader.collections.events.all();
   return all
+    .filter(({ entry }) => entry.confirmed)
     .map(({ slug, entry }) => ({
       slug,
       ...entry,
