@@ -1,5 +1,5 @@
 /**
- * ONA Club – бюлетин в Google Sheets с двойно потвърждение (double opt-in)
+ * ONA Club – бюлетин в Google Sheets, по желание с двойно потвърждение (double opt-in)
  *
  * Как се слага (веднъж):
  * 1. Създай нов Google Sheet „ONA Club – абонати“.
@@ -7,6 +7,8 @@
  * 3. Project Settings → Script properties → добави:
  *      SECRET     = дълга случайна парола (същата като APPS_SCRIPT_SECRET в Netlify)
  *      SITE_URL   = https://onaclub.bg
+ *      DOUBLE_OPT_IN = on   → праща имейл за потвърждение. Без това свойство (или с друга стойност)
+ *                             записаните влизат направо в списъка със статус „записан“, без имейл.
  * 4. Deploy → New deployment → Web app
  *      Execute as: Me   |   Who has access: Anyone
  *    Копирай URL-а на web app-а (завършва на /exec) → това е APPS_SCRIPT_URL в Netlify.
@@ -31,6 +33,7 @@ function prop_(k) { return PropertiesService.getScriptProperties().getProperty(k
 function json_(o) { return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON); }
 /** Адресът за линковете в имейлите: само нашите два сайта, иначе SITE_URL. */
 const ALLOWED_SITES = ['https://onaclub.bg', 'https://chernova--onaclub-site.netlify.app'];
+function doubleOptIn_() { return String(prop_('DOUBLE_OPT_IN') || '').trim().toLowerCase() === 'on'; }
 function siteUrl_() { return (prop_('SITE_URL') || 'https://onaclub.bg').replace(/\/+$/, ''); }
 function baseUrl_(site) { return ALLOWED_SITES.indexOf(site) >= 0 ? site : siteUrl_(); }
 
@@ -55,17 +58,24 @@ function doPost(e) {
 
     const sh = sheet_();
     const existing = findRow_(1, email);
-    if (existing > 0 && sh.getRange(existing, 3).getValue() === 'потвърден') return json_({ ok: true, already: true });
+    const status = existing > 0 ? sh.getRange(existing, 3).getValue() : '';
+    const oldToken = existing > 0 ? sh.getRange(existing, 9).getValue() : '';
+    const confirm = doubleOptIn_();
+    if (status === 'потвърден' || (status === 'записан' && !confirm)) return json_({ ok: true, already: true, confirm: confirm });
 
-    const token = Utilities.getUuid();
-    const now = new Date();
-    if (existing > 0) {
-      sh.getRange(existing, 1, 1, HEADERS.length).setValues([[now, email, 'чака потвърждение', body.source || '', body.page || '', body.consentText || '', '', '', token]]);
-    } else {
-      sh.appendRow([now, email, 'чака потвърждение', body.source || '', body.page || '', body.consentText || '', '', '', token]);
+    // Вече е в списъка без потвърждение: редът остава, само пращаме имейла.
+    if (status === 'записан' && oldToken) {
+      sendConfirm_(email, oldToken, baseUrl_(body.site));
+      return json_({ ok: true, confirm: true });
     }
-    sendConfirm_(email, token, baseUrl_(body.site));
-    return json_({ ok: true });
+
+    // Без потвърждение пазим стария токен, за да работят линковете в вече изпратени имейли.
+    const token = (!confirm && oldToken) || Utilities.getUuid();
+    const values = [new Date(), email, confirm ? 'чака потвърждение' : 'записан', body.source || '', body.page || '', body.consentText || '', '', '', token];
+    if (existing > 0) sh.getRange(existing, 1, 1, HEADERS.length).setValues([values]);
+    else sh.appendRow(values);
+    if (confirm) sendConfirm_(email, token, baseUrl_(body.site));
+    return json_({ ok: true, confirm: confirm });
   } catch (err) {
     console.error(err);
     return json_({ ok: false, error: 'server' });

@@ -4,7 +4,7 @@ export const prerender = false;
 
 /**
  * Приема записване за бюлетина и го праща към Google Apps Script,
- * който го пише в Google Sheets и изпраща имейл за потвърждение (double opt-in).
+ * който го пише в Google Sheets и, ако е включено, изпраща имейл за потвърждение (double opt-in).
  *
  * Нужни променливи в Netlify: APPS_SCRIPT_URL, APPS_SCRIPT_SECRET
  */
@@ -47,7 +47,8 @@ export const POST: APIRoute = async ({ request }) => {
     });
     const out = await res.json().catch(() => ({}));
     if (!res.ok || !out.ok) throw new Error(JSON.stringify(out));
-    return json({ ok: true });
+    // По-стара версия на скрипта не връща confirm: тогава имейл има
+    return json({ ok: true, confirm: out.confirm !== false });
   } catch (err) {
     console.error('subscribe failed', err);
     return json({ ok: false, error: 'upstream' }, 502);
