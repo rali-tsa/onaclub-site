@@ -41,6 +41,7 @@ export const POST: APIRoute = async ({ request }) => {
         source: String(body.source ?? '').slice(0, 40),
         page: String(body.page ?? '').slice(0, 200),
         consentText: CONSENT_TEXT,
+        site: new URL(request.url).origin, // линковете в имейла водят към същия сайт
       }),
       redirect: 'follow',
     });

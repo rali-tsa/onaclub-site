@@ -20,7 +20,7 @@ export default defineConfig({
     keystatic(),
     sitemap({
       filter: (page) =>
-        !/\/(blagodarim|otpisvane|keystatic)/.test(page),
+        !/\/(blagodarim|otpisvane|potvardi|otpishi|keystatic)/.test(page),
     }),
   ],
 });
