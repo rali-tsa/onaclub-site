@@ -137,6 +137,7 @@ export default config({
           }),
           { label: 'Снимки', itemLabel: (p) => p.fields.alt.value || 'Снимка' }
         ),
+        allPhotosUrl: fields.url({ label: 'Линк към всички снимки (Google Drive, по желание)', description: 'Сложи линка към папката на това събитие. Празно = бутонът не се показва.' }),
         showOnHome: fields.checkbox({ label: 'Използвай снимки от този албум на началната страница', defaultValue: true }),
       },
     }),
