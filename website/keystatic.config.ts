@@ -72,6 +72,10 @@ export default config({
           description: 'Показва „Датата предстои“ вместо точния ден.',
         }),
         startTime: fields.text({ label: 'Начален час', description: 'напр. 20:00. Празно = „Часът предстои“.' }),
+        secondStartTime: fields.text({
+          label: 'Втори начален час (по желание)',
+          description: 'Само ако има втора група, напр. 16:00. На сайта се показва „14:00 и 16:00“.',
+        }),
         endTime: fields.text({ label: 'Краен час (по желание)' }),
         venue: fields.text({ label: 'Място', description: 'напр. Maze, Варна' }),
         mapUrl: fields.url({ label: 'Линк към Google Maps (по желание)' }),

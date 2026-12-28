@@ -24,7 +24,8 @@ export function eventToVevent(e: EventItem, site: string) {
     `UID:${e.slug}@onaclub.bg`,
     `DTSTAMP:${new Date().toISOString().replace(/[-:]/g, '').slice(0, 15)}Z`,
   ];
-  if (e.startTime && /^\d{1,2}:\d{2}$/.test(e.startTime)) {
+  // При две групи не знаем коя е избрана: записваме целия ден, а часовете са в описанието.
+  if (!e.secondStartTime && e.startTime && /^\d{1,2}:\d{2}$/.test(e.startTime)) {
     const [h, mi] = e.startTime.split(':').map((v) => v.padStart(2, '0'));
     lines.push(`DTSTART;TZID=Europe/Sofia:${ymd(e.date)}T${h}${mi}00`);
     if (e.endTime && /^\d{1,2}:\d{2}$/.test(e.endTime)) {
@@ -39,7 +40,7 @@ export function eventToVevent(e: EventItem, site: string) {
   }
   lines.push(
     `SUMMARY:${esc(e.title)} – ONA Club`,
-    `DESCRIPTION:${esc(`${e.shortDescription ?? ''}\n\n${url}`)}`,
+    `DESCRIPTION:${esc(`${e.startTime && e.secondStartTime ? `Начало: ${e.startTime} и ${e.secondStartTime}\n` : ''}${e.shortDescription ?? ''}\n\n${url}`)}`,
     `LOCATION:${esc(e.venue || 'Варна')}`,
     `URL:${url}`,
     'END:VEVENT'

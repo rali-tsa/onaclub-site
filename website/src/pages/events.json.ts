@@ -10,6 +10,7 @@ export const GET: APIRoute = async ({ site }) => {
     date: e.date,
     dateToBeConfirmed: !!e.dateToBeConfirmed,
     startTime: e.startTime || null,
+    secondStartTime: e.secondStartTime || null,
     venue: e.venue || null,
     category: e.categoryLabel,
     description: e.shortDescription || '',

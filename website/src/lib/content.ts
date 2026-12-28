@@ -82,7 +82,8 @@ export function nextFeatured(upcoming: EventItem[]) {
 
 export function eventTimeLabel(e: EventItem) {
   if (e.dateToBeConfirmed) return 'Датата предстои';
-  return e.startTime ? e.startTime : 'Часът предстои';
+  if (!e.startTime) return 'Часът предстои';
+  return e.secondStartTime ? `${e.startTime} и ${e.secondStartTime}` : e.startTime;
 }
 
 export function ctaFor(e: EventItem): { label: string; kind: 'ticket' | 'free' | 'remind' } {

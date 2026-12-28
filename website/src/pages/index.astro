@@ -63,7 +63,7 @@ const partners = (await reader.collections.partners.all()).map((p) => p.entry).s
           </span>
           <h2 class="ev feat-title"><a href={`/sabitiya/${f.slug}`}>{f.title}</a></h2>
           {f.shortDescription && <p>{f.shortDescription}</p>}
-          <p class="meta">{f.dateToBeConfirmed ? 'Датата предстои' : fmt.longNoYear(f.date)} · {eventTimeLabel(featured)}{f.venue && ` · ${f.venue}`}</p>
+          <p class="meta">{f.dateToBeConfirmed ? 'Датата предстои' : fmt.longNoYear(f.date)} · {eventTimeLabel(f)}{f.venue && ` · ${f.venue}`}</p>
           <div class="btns">
             <a href={fCta.kind === 'remind' ? `/sabitiya/${f.slug}` : f.ticketUrl || '/kontakti'} class="btn btn-red"
                data-ticket={fCta.kind === 'ticket' ? '' : undefined} data-remind={fCta.kind === 'remind' ? '' : undefined}>{fCta.label}</a>
