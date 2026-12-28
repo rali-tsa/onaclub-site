@@ -1,0 +1,36 @@
+title: 'MAZE Gala'
+date: 2026-05-21
+venue: 'Maze, Варна'
+cover: /images/albums/maze-gala/cover.webp
+photos:
+  - image: /images/albums/maze-gala/photos/0/image.webp
+    alt: 'Интервю на червения килим'
+  - image: /images/albums/maze-gala/photos/1/image.webp
+    alt: 'Две гостенки с дълги рокли в черно и бяло'
+  - image: /images/albums/maze-gala/photos/2/image.webp
+    alt: 'Гостенка с дълга тъмна рокля с тюл'
+  - image: /images/albums/maze-gala/photos/3/image.webp
+    alt: 'Гостенка с дълга черна рокля'
+  - image: /images/albums/maze-gala/photos/4/image.webp
+    alt: 'Гостенка с черен тоалет и маратонки на червения килим'
+  - image: /images/albums/maze-gala/photos/5/image.webp
+    alt: 'Гостенка с дълга зелена рокля'
+  - image: /images/albums/maze-gala/photos/6/image.webp
+    alt: 'Три приятелки позират пред фото стената'
+  - image: /images/albums/maze-gala/photos/7/image.webp
+    alt: 'Гостенка с дантелен корсет и перлено колие'
+  - image: /images/albums/maze-gala/photos/8/image.webp
+    alt: 'Гостенка с розова рокля и слънчеви очила'
+  - image: /images/albums/maze-gala/photos/9/image.webp
+    alt: 'Гости на бара в червената зала'
+  - image: /images/albums/maze-gala/photos/10/image.webp
+    alt: 'Гостенка с червена рокля и развят тюл'
+  - image: /images/albums/maze-gala/photos/11/image.webp
+    alt: 'Гостенка с червена рокля пред фото стената'
+  - image: /images/albums/maze-gala/photos/12/image.webp
+    alt: 'Две приятелки с черни рокли на червения килим'
+  - image: /images/albums/maze-gala/photos/13/image.webp
+    alt: 'Две приятелки с черни рокли, облегнати една на друга'
+  - image: /images/albums/maze-gala/photos/14/image.webp
+    alt: 'Двойка с костюм и дълга светла рокля'
+showOnHome: true

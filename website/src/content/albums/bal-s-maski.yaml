@@ -1,0 +1,36 @@
+title: 'Бал с маски'
+date: 2026-08-22
+venue: 'Английски двор, Археологически музей, Варна'
+cover: /images/albums/bal-s-maski/cover.webp
+photos:
+  - image: /images/albums/bal-s-maski/photos/0/image.webp
+    alt: 'Картички на ONA Club до три свещи'
+  - image: /images/albums/bal-s-maski/photos/1/image.webp
+    alt: 'Гостенки с маски и дълги рокли в двора на музея'
+  - image: /images/albums/bal-s-maski/photos/2/image.webp
+    alt: 'Гостенки се снимат с телефон'
+  - image: /images/albums/bal-s-maski/photos/3/image.webp
+    alt: 'Двойка с черни маски'
+  - image: /images/albums/bal-s-maski/photos/4/image.webp
+    alt: 'Наливат шампанско на гостенка'
+  - image: /images/albums/bal-s-maski/photos/5/image.webp
+    alt: 'Водеща със сребриста рокля, маска и микрофон'
+  - image: /images/albums/bal-s-maski/photos/6/image.webp
+    alt: 'Водеща до две сърца от бели цветя'
+  - image: /images/albums/bal-s-maski/photos/7/image.webp
+    alt: 'Гости с официални тоалети в двора на музея'
+  - image: /images/albums/bal-s-maski/photos/8/image.webp
+    alt: 'Двойка с маски влиза в двора'
+  - image: /images/albums/bal-s-maski/photos/9/image.webp
+    alt: 'Гостенки с дълги рокли в червено и синьо'
+  - image: /images/albums/bal-s-maski/photos/10/image.webp
+    alt: 'Компания с маски си прави селфи'
+  - image: /images/albums/bal-s-maski/photos/11/image.webp
+    alt: 'Двойка танцува вечерта'
+  - image: /images/albums/bal-s-maski/photos/12/image.webp
+    alt: 'Гостенка с дълга червена рокля'
+  - image: /images/albums/bal-s-maski/photos/13/image.webp
+    alt: 'Две гостенки с маски до сърце от бели цветя'
+  - image: /images/albums/bal-s-maski/photos/14/image.webp
+    alt: 'Артист с огнено шоу'
+showOnHome: true

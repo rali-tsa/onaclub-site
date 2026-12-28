@@ -1,0 +1,36 @@
+title: 'Студийна фотосесия и цветови анализ'
+date: 2026-05-16
+venue: 'Pastel Art Space, Варна'
+cover: /images/albums/studiyna-fotosesiya/cover.webp
+photos:
+  - image: /images/albums/studiyna-fotosesiya/photos/0/image.webp
+    alt: 'Участничка с рокля на точки в студиото'
+  - image: /images/albums/studiyna-fotosesiya/photos/1/image.webp
+    alt: 'Усмихната участничка с рокля на точки'
+  - image: /images/albums/studiyna-fotosesiya/photos/2/image.webp
+    alt: 'Участничка със списание в ръце'
+  - image: /images/albums/studiyna-fotosesiya/photos/3/image.webp
+    alt: 'Портрет пред стена с корици на списания'
+  - image: /images/albums/studiyna-fotosesiya/photos/4/image.webp
+    alt: 'Правят прическа на участничка с червена коса'
+  - image: /images/albums/studiyna-fotosesiya/photos/5/image.webp
+    alt: 'Участничка със сако и червена чанта сърце'
+  - image: /images/albums/studiyna-fotosesiya/photos/6/image.webp
+    alt: 'Участничка с Vogue и червена чанта сърце'
+  - image: /images/albums/studiyna-fotosesiya/photos/7/image.webp
+    alt: 'Участничка чете Vogue на стол'
+  - image: /images/albums/studiyna-fotosesiya/photos/8/image.webp
+    alt: 'Двама души се снимат в огледалото'
+  - image: /images/albums/studiyna-fotosesiya/photos/9/image.webp
+    alt: 'Участничка със светъл сатенен тоалет'
+  - image: /images/albums/studiyna-fotosesiya/photos/10/image.webp
+    alt: 'Засмяна участничка със списание'
+  - image: /images/albums/studiyna-fotosesiya/photos/11/image.webp
+    alt: 'Портрет с Vogue пред стена с корици'
+  - image: /images/albums/studiyna-fotosesiya/photos/12/image.webp
+    alt: 'Участничка с червена риза и фотоапарат'
+  - image: /images/albums/studiyna-fotosesiya/photos/13/image.webp
+    alt: 'Участничка снима с фотоапарат'
+  - image: /images/albums/studiyna-fotosesiya/photos/14/image.webp
+    alt: 'Участничка с рокля на цветя'
+showOnHome: true

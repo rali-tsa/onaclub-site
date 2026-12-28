@@ -1,0 +1,36 @@
+title: 'Hannah Montana парти'
+date: 2026-04-23
+venue: 'Maze, Варна'
+cover: /images/albums/hannah-montana-parti/cover.webp
+photos:
+  - image: /images/albums/hannah-montana-parti/photos/0/image.webp
+    alt: 'Две приятелки до червена завеса и цветя'
+  - image: /images/albums/hannah-montana-parti/photos/1/image.webp
+    alt: 'Две приятелки с тоалети в стила на 2000-те'
+  - image: /images/albums/hannah-montana-parti/photos/2/image.webp
+    alt: 'Две приятелки пред портрет в рамка'
+  - image: /images/albums/hannah-montana-parti/photos/3/image.webp
+    alt: 'Две приятелки с руси перуки и блестящ микрофон'
+  - image: /images/albums/hannah-montana-parti/photos/4/image.webp
+    alt: 'Две приятелки пеят с блестящ микрофон'
+  - image: /images/albums/hannah-montana-parti/photos/5/image.webp
+    alt: 'Певица с руса перука до диджея'
+  - image: /images/albums/hannah-montana-parti/photos/6/image.webp
+    alt: 'Певица с руса перука пее с блестящ микрофон'
+  - image: /images/albums/hannah-montana-parti/photos/7/image.webp
+    alt: 'Певица пред публиката, която свети с телефоните си'
+  - image: /images/albums/hannah-montana-parti/photos/8/image.webp
+    alt: 'Две приятелки пред червена завеса'
+  - image: /images/albums/hannah-montana-parti/photos/9/image.webp
+    alt: 'Момиче с руса перука пред надпис Hannah Montana'
+  - image: /images/albums/hannah-montana-parti/photos/10/image.webp
+    alt: 'Гостенки до стена с цветя'
+  - image: /images/albums/hannah-montana-parti/photos/11/image.webp
+    alt: 'Гостенки танцуват до бара'
+  - image: /images/albums/hannah-montana-parti/photos/12/image.webp
+    alt: 'Две приятелки танцуват под червени завеси'
+  - image: /images/albums/hannah-montana-parti/photos/13/image.webp
+    alt: 'Две приятелки пеят на караоке'
+  - image: /images/albums/hannah-montana-parti/photos/14/image.webp
+    alt: 'Гостенка с вдигната ръка и микрофон'
+showOnHome: true
