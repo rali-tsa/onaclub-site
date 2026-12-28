@@ -3,7 +3,7 @@ import type { APIRoute } from 'astro';
 import { getUpcoming, fmt, eventTimeLabel } from '../../lib/content';
 
 /**
- * Фийд за автоматичния седмичен имейл (MailerLite / Brevo „RSS campaign“).
+ * Фийд за автоматичния бюлетин, 1–2 пъти месечно (MailerLite / Brevo „RSS campaign“).
  * Съдържа само предстоящите събития; новите се появяват сами след всеки билд.
  */
 export const GET: APIRoute = async ({ site }) => {

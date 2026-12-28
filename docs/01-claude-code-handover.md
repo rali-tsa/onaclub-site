@@ -51,7 +51,7 @@ Everything in sections 2 and 3 is fixed.
 
 ### Her rules
 
-1. **Zero maintenance.** Ralitsa and Kalina must be able to change every text, photo, link and setting in the CMS. Never hard-code content they might want to change. The only routine job is **adding events, about once a month**. Everything else is automatic: season label, upcoming vs past, the top announcement bar, "остават X дни", recommended events, filters, `.ics` files, and the weekly email feed.
+1. **Zero maintenance.** Ralitsa and Kalina must be able to change every text, photo, link and setting in the CMS. Never hard-code content they might want to change. The only routine job is **adding events, about once a month**. Everything else is automatic: season label, upcoming vs past, the top announcement bar, "остават X дни", recommended events, filters, `.ics` files, and the newsletter feed.
 2. **No ticket prices anywhere.** Pricing is dynamic and lives on the ticket platform.
 3. **The ticket popup promotes only the newsletter.** When someone clicks "Купи билет", a popup offers the newsletter first, then sends them on to the ticket link. Its message: the newsletter goes out before Instagram announcements, early tickets are *often* cheaper (never promise "always"), and there are occasional surprises. It shows an event photo and has **a single consent checkbox** (newsletter only). It never names a specific event.
 4. **Newsletter signup lives only in the footer** (plus the popup). There is no newsletter block on the home page.
@@ -179,7 +179,7 @@ The whole structure. It matches the approved mockups and all of section 2.
 | Hosting | Netlify, `@astrojs/netlify` adapter, settings in the root `netlify.toml` (base `website`) | Recommended |
 | Forms | Netlify Forms: `kontakt`, `partnyorstvo` | Recommended |
 | Newsletter | `/api/subscribe` → Google Apps Script → Google Sheet "Абонати", double opt-in by email | **Fixed for now**: she wants emails in Google Sheets |
-| Weekly email | `/sabitiya/rss.xml` feeds an RSS campaign in MailerLite or Brevo. `/events.json` is also available. | Recommended |
+| Newsletter (once or twice a month) | `/sabitiya/rss.xml` feeds an RSS campaign in MailerLite or Brevo. `/events.json` is also available. | Recommended |
 | Daily refresh | **Removed (Ralitsa, 11 Dec 2026).** No scheduled rebuilds: Netlify's free plan has 300 credits a month and each production deploy costs 15. `src/lib/date-refresh.ts` corrects the date-dependent parts in the browser instead: top bar, featured event, „Какво следва“, recommendations, „остават X дни“, season, and the CTA on past event pages. The „Минали събития“ section, feeds and `.ics` only update on the next CMS change. | **Fixed** |
 | Calendar | `/sabitiya.ics` and per-event `.ics` | In place |
 | Analytics | Optional Plausible (no cookies) via `PUBLIC_PLAUSIBLE_DOMAIN` | Recommended; ask her |
@@ -228,7 +228,7 @@ The plain-language steps are in `website/README.md`, sections 3–6. In short:
 4. ~~Daily rebuild~~: removed. Do not add a build hook or scheduled function. ONA Club gets its own free Netlify account, separate from Ralitsa's other site.
 5. **Online editing (optional).** Set `PUBLIC_KEYSTATIC_GITHUB_REPO`, create the Keystatic GitHub App, and invite Kalina as a collaborator. **Draft workflow (Ralitsa, 12 Dec 2026):** Kalina edits, Ralitsa publishes once. Create branch `chernova`, make it the GitHub default branch so Keystatic saves there; Netlify production branch stays `main` (connect Netlify before switching the default, or set it explicitly). `netlify.toml` has `ignore` so non-main builds are skipped and cost no credits. Publishing = PR chernova → main, merge. Test this end to end before showing Kalina.
 6. **Domain.** Only after her approval of the temporary address: add onaclub.bg in Netlify and change DNS at the registrar.
-7. **Weekly email.** An RSS campaign in MailerLite or Brevo from `https://onaclub.bg/sabitiya/rss.xml`.
+7. **Newsletter, once or twice a month.** An RSS campaign in MailerLite or Brevo from `https://onaclub.bg/sabitiya/rss.xml`.
 
 ## 8. Open questions for Ralitsa
 
@@ -243,5 +243,5 @@ Ask only when the stage needs it. Do not send her this list all at once.
 4. Real ticket links for each event.
 5. Company name, ЕИК and address for the legal pages, and whether a lawyer will review them.
 6. Plausible analytics: yes or no.
-7. Which email service for the weekly RSS email: MailerLite or Brevo.
+7. Which email service for the RSS newsletter (once or twice a month): MailerLite or Brevo.
 8. The sender address for the confirmation emails (Apps Script sends from the Google account that owns the script).
