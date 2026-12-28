@@ -16,10 +16,7 @@ const a = (await getAlbums()).find((x) => x.slug === Astro.params.slug)!;
   </section>
   <section class="wrap section pt0">
     {a.allPhotosUrl && (
-      <div class="all">
-        <a href={a.allPhotosUrl} class="btn btn-line btn-lg" target="_blank" rel="noopener">Виж всички снимки</a>
-        <p>Папката е за гостите на събитието. Поискай достъп с имейла, с който си се записала.</p>
-      </div>
+      <p class="all"><a href={a.allPhotosUrl} class="btn btn-line btn-lg" target="_blank" rel="noopener">Виж всички снимки</a></p>
     )}
     {a.photos.length === 0 && !a.allPhotosUrl && <p>Снимките идват скоро.</p>}
     {a.photos.length > 0 && (
@@ -60,8 +57,7 @@ const a = (await getAlbums()).find((x) => x.slug === Astro.params.slug)!;
   .title { font-size: clamp(40px, 6vw, 72px); }
   .meta { color: var(--red-soft); font-size: 15px; }
   .pt0 { padding-top: 0; }
-  .all { display: flex; align-items: center; gap: 14px 22px; flex-wrap: wrap; margin-bottom: 28px; }
-  .all p { max-width: 440px; font-size: 15px; }
+  .all { margin-bottom: 28px; }
   .photos { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
   .ph-btn { padding: 0; border: 0; background: none; cursor: zoom-in; border-radius: 16px; overflow: hidden; }
   .next { text-align: center; margin-top: 40px; }
