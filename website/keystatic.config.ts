@@ -144,7 +144,7 @@ export default config({
             image: fields.image({ label: 'Снимка', directory: 'public/images/albums', publicPath: '/images/albums/' }),
             alt: fields.text({ label: 'Кратко описание (за незрящи)', defaultValue: 'Момент от събитието' }),
           }),
-          { label: 'Снимки', itemLabel: (p) => p.fields.alt.value || 'Снимка' }
+          { label: 'Снимки', description: 'Албум без снимки не се показва никъде в сайта. Появява се сам, щом качиш поне една снимка.', itemLabel: (p) => p.fields.alt.value || 'Снимка' }
         ),
         allPhotosUrl: fields.url({ label: 'Линк към всички снимки (Google Drive, по желание)', description: 'Сложи линка към папката на това събитие. Папката трябва да е отворена за всеки с линка (само за разглеждане). Празно = бутонът е неактивен с текст „Линкът идва скоро“.' }),
         showOnHome: fields.checkbox({ label: 'Използвай снимки от този албум на началната страница', defaultValue: true }),

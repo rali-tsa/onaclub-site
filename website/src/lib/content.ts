@@ -92,9 +92,11 @@ export function ctaFor(e: EventItem): { label: string; kind: 'ticket' | 'free' |
   return { label: 'Купи билет', kind: 'ticket' };
 }
 
+/** Албум без снимки не се показва никъде в сайта, докато не му качат поне една. */
 export async function getAlbums() {
   const all = await reader.collections.albums.all();
   return all
+    .filter(({ entry }) => entry.photos.some((p) => p.image))
     .map(({ slug, entry }) => ({ slug, ...entry, date: entry.date ?? '1970-01-01' }))
     .sort((a, b) => b.date.localeCompare(a.date));
 }
