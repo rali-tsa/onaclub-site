@@ -21,12 +21,15 @@ experiences:
     text: >-
       От K-pop до Хогуортс. Обличаме се в темата, танцуваме, играем и печелим
       награди.
+    image: /images/home/experiences/0/image.webp
   - title: Брънчове и срещи
     text: Пижами, палачинки и разговори, които продължават дълго след края.
+    image: /images/home/experiences/1/image.webp
   - title: Работилници
     text: >-
       Парфюми, vision boards, пилатес. Научаваме нещо ново и се запознаваме, без
       да се усетим.
+    image: /images/home/experiences/2/image.webp
 founderTitle: Здравей, аз съм
 founderName: Калина
 founderQuote: >-
