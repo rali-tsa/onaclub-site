@@ -71,10 +71,6 @@ export async function getUpcoming() {
   const today = todaySofia();
   return (await getEvents()).filter((e) => e.date >= today);
 }
-export async function getPast() {
-  const today = todaySofia();
-  return (await getEvents()).filter((e) => e.date < today).reverse();
-}
 
 export function nextFeatured(upcoming: EventItem[]) {
   return upcoming.find((e) => e.featured) ?? upcoming[0];
