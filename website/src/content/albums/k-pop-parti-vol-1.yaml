@@ -1,5 +1,29 @@
-title: K-pop парти Vol. 1
-date: 2026-06-20
+title: 'K-pop парти Vol. 1'
+date: 2026-10-11
 venue: The Brick Port, Варна
+cover: /images/albums/k-pop-parti-vol-1/cover.webp
+photos:
+  - image: /images/albums/k-pop-parti-vol-1/photos/0/image.webp
+    alt: Сцената на The Brick Port с надпис K-pop Party и балони
+  - image: /images/albums/k-pop-parti-vol-1/photos/1/image.webp
+    alt: Две жени пред щанда на K-Point
+  - image: /images/albums/k-pop-parti-vol-1/photos/2/image.webp
+    alt: Водеща с микрофон говори пред публиката
+  - image: /images/albums/k-pop-parti-vol-1/photos/3/image.webp
+    alt: Смееща се жена пред щанда на K-Point
+  - image: /images/albums/k-pop-parti-vol-1/photos/4/image.webp
+    alt: Стикери и химикалки с K-pop герои на щанда
+  - image: /images/albums/k-pop-parti-vol-1/photos/5/image.webp
+    alt: Момиче с черна шапка, снимано в гръб
+  - image: /images/albums/k-pop-parti-vol-1/photos/6/image.webp
+    alt: Танцьори на сцената пред пълната зала
+  - image: /images/albums/k-pop-parti-vol-1/photos/7/image.webp
+    alt: Танцьорка на сцената на синя светлина
+  - image: /images/albums/k-pop-parti-vol-1/photos/8/image.webp
+    alt: Танцьори водят урок на сцената
+  - image: /images/albums/k-pop-parti-vol-1/photos/9/image.webp
+    alt: Танцьорка с микрофон на сцената
+  - image: /images/albums/k-pop-parti-vol-1/photos/10/image.webp
+    alt: Пълната зала на The Brick Port, снимана отгоре
+allPhotosUrl: https://drive.google.com/drive/folders/1nXBY2EQs4puFsYN9N0-DnSPvtgnsNdQa
 showOnHome: true
-photos: []

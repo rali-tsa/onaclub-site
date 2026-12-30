@@ -4,7 +4,7 @@ export const prerender = false;
 
 /**
  * Приема записване за бюлетина и го праща към Google Apps Script,
- * който го пише в Google Sheets и изпраща имейл за потвърждение (double opt-in).
+ * който го пише в Google Sheets и, ако е включено, изпраща имейл за потвърждение (double opt-in).
  *
  * Нужни променливи в Netlify: APPS_SCRIPT_URL, APPS_SCRIPT_SECRET
  */
@@ -24,8 +24,8 @@ export const POST: APIRoute = async ({ request }) => {
   if (!EMAIL_RE.test(email) || email.length > 200) return json({ ok: false, error: 'email' }, 400);
   if (body.consent !== true) return json({ ok: false, error: 'consent' }, 400);
 
-  const url = import.meta.env.APPS_SCRIPT_URL ?? process.env.APPS_SCRIPT_URL;
-  const secret = import.meta.env.APPS_SCRIPT_SECRET ?? process.env.APPS_SCRIPT_SECRET;
+  const url = process.env.APPS_SCRIPT_URL;
+  const secret = process.env.APPS_SCRIPT_SECRET;
   if (!url || !secret) {
     console.error('APPS_SCRIPT_URL / APPS_SCRIPT_SECRET липсват');
     return json({ ok: false, error: 'not_configured' }, 500);
@@ -41,12 +41,14 @@ export const POST: APIRoute = async ({ request }) => {
         source: String(body.source ?? '').slice(0, 40),
         page: String(body.page ?? '').slice(0, 200),
         consentText: CONSENT_TEXT,
+        site: new URL(request.url).origin, // линковете в имейла водят към същия сайт
       }),
       redirect: 'follow',
     });
     const out = await res.json().catch(() => ({}));
     if (!res.ok || !out.ok) throw new Error(JSON.stringify(out));
-    return json({ ok: true });
+    // По-стара версия на скрипта не връща confirm: тогава имейл има
+    return json({ ok: true, confirm: out.confirm !== false });
   } catch (err) {
     console.error('subscribe failed', err);
     return json({ ok: false, error: 'upstream' }, 502);

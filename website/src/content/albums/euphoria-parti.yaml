@@ -1,0 +1,35 @@
+title: 'Euphoria парти'
+date: 2026-07-03
+venue: 'The Twist, Варна'
+cover: /images/albums/euphoria-parti/cover.webp
+photos:
+  - image: /images/albums/euphoria-parti/photos/0/image.webp
+    alt: 'Жена с лилави балони пред блестяща стена'
+  - image: /images/albums/euphoria-parti/photos/1/image.webp
+    alt: 'Две жени разглеждат шишенца с блясък'
+  - image: /images/albums/euphoria-parti/photos/2/image.webp
+    alt: 'Три жени показват шишенца към камерата'
+  - image: /images/albums/euphoria-parti/photos/3/image.webp
+    alt: 'Гостенка на бара и трима бармани'
+  - image: /images/albums/euphoria-parti/photos/4/image.webp
+    alt: 'Гостенки избират блясък за грим'
+  - image: /images/albums/euphoria-parti/photos/5/image.webp
+    alt: 'Гостенка с коктейл в къта за гримиране'
+  - image: /images/albums/euphoria-parti/photos/6/image.webp
+    alt: 'Две приятелки с рокли с пайети пред блестяща стена'
+  - image: /images/albums/euphoria-parti/photos/7/image.webp
+    alt: 'Шест приятелки на бара'
+  - image: /images/albums/euphoria-parti/photos/8/image.webp
+    alt: 'Четири приятелки пред блестяща стена с балони'
+  - image: /images/albums/euphoria-parti/photos/9/image.webp
+    alt: 'Усмихната гостенка с малки диско топки'
+  - image: /images/albums/euphoria-parti/photos/10/image.webp
+    alt: 'Гостенка на ролери си прави селфи'
+  - image: /images/albums/euphoria-parti/photos/11/image.webp
+    alt: 'Две приятелки карат ролери, хванати за ръце'
+  - image: /images/albums/euphoria-parti/photos/12/image.webp
+    alt: 'Четири приятелки до билярдната маса'
+  - image: /images/albums/euphoria-parti/photos/13/image.webp
+    alt: 'Двама души с черни ролери'
+allPhotosUrl: https://drive.google.com/drive/folders/1Wz50UFMotSsTnN689Owbww6ZzVCtmAfD
+showOnHome: true

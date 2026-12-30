@@ -11,7 +11,7 @@ Last updated 10 December 2026. Read this whole file before you change any code. 
 | | |
 |---|---|
 | Owner | Ralitsa Polimenova runs the project. Kalina Georgieva is the founder of ONA Club and the face of the brand. Both are non-technical, and both must be able to change everything on the site in the CMS without touching code. |
-| What ONA Club is | A women's community in Varna. It runs themed parties, brunches, a book club, workshops and talks. Events are **for girls and women only**. |
+| What ONA Club is | A women's community in Varna. It runs themed parties, brunches, a book club, workshops and talks. Events are **open to everyone** (changed by Ralitsa on 30 December 2026). |
 | Built | `website/`: the full site in Astro 7 with the Keystatic CMS, all pages, the newsletter flow to Google Sheets, feeds, forms and legal page drafts. Seed content includes 6 events, 4 albums, 6 real testimonials and 11 partners. |
 | Not done | Real photos, partner logo files, real ticket links, legal company details. Nothing has been deployed. GitHub, Netlify and the Google Sheet do not exist yet. |
 | Live | Nothing. The domain onaclub.bg is not pointed anywhere. |
@@ -41,17 +41,17 @@ Everything in sections 2 and 3 is fixed.
 ### Business and content
 
 - All site copy is in **Bulgarian**. URLs are Bulgarian in Latin letters (`/sabitiya`, `/galeriya`, `/za-nas`, `/kontakti`), except the partners page, which is **`/partners`** in English, as she asked.
-- The partner list, in this order: Сиела, Сенсей, Хармоника, Maze, Лабораторията, Why Not Cafe, Crave4, So Pharmacy, Социалната чайна, Picnic Days Варна, The Brick. Logo files are still missing (section 6).
+- The partner list, in this order: Сиела, Sinsay, Хармоника, Maze, Лабораторията, Why Not Cafe, Crave4, So Pharmacy, Социалната чайна, Picnic Days Варна, The Brick. Logo files are still missing (section 6).
 - The 6 testimonials in the seed content are real reviews from an Instagram post. Show them **without captions**: no name, no "guest", no event type.
 - Kalina is presented as **the founder**, with her photo, on the home page and the About page.
 - About page title: „Всяка приятелка някога е била непозната.“
-- Contact phone: +359 885 59 14 73. Instagram @onaclub.bg, TikTok @ona.club.
+- Contact phone: +359 885 59 14 73. Instagram @onaclub.bg, TikTok @onaclub.bg.
 - Partner reply promise: **3 working days**. The media kit download on `/partners` is approved.
 - Keep the "Нашите правила" block on the About page for now.
 
 ### Her rules
 
-1. **Zero maintenance.** Ralitsa and Kalina must be able to change every text, photo, link and setting in the CMS. Never hard-code content they might want to change. The only routine job is **adding events, about once a month**. Everything else is automatic: season label, upcoming vs past, the top announcement bar, "остават X дни", recommended events, filters, `.ics` files, and the weekly email feed.
+1. **Zero maintenance.** Ralitsa and Kalina must be able to change every text, photo, link and setting in the CMS. Never hard-code content they might want to change. The only routine job is **adding events, about once a month**. Everything else is automatic: season label, upcoming vs past, the top announcement bar, "остават X дни", recommended events, filters, `.ics` files, and the newsletter feed.
 2. **No ticket prices anywhere.** Pricing is dynamic and lives on the ticket platform.
 3. **The ticket popup promotes only the newsletter.** When someone clicks "Купи билет", a popup offers the newsletter first, then sends them on to the ticket link. Its message: the newsletter goes out before Instagram announcements, early tickets are *often* cheaper (never promise "always"), and there are occasional surprises. It shows an event photo and has **a single consent checkbox** (newsletter only). It never names a specific event.
 4. **Newsletter signup lives only in the footer** (plus the popup). There is no newsletter block on the home page.
@@ -179,7 +179,7 @@ The whole structure. It matches the approved mockups and all of section 2.
 | Hosting | Netlify, `@astrojs/netlify` adapter, settings in the root `netlify.toml` (base `website`) | Recommended |
 | Forms | Netlify Forms: `kontakt`, `partnyorstvo` | Recommended |
 | Newsletter | `/api/subscribe` → Google Apps Script → Google Sheet "Абонати", double opt-in by email | **Fixed for now**: she wants emails in Google Sheets |
-| Weekly email | `/sabitiya/rss.xml` feeds an RSS campaign in MailerLite or Brevo. `/events.json` is also available. | Recommended |
+| Newsletter (once or twice a month) | `/sabitiya/rss.xml` feeds an RSS campaign in MailerLite or Brevo. `/events.json` is also available. | Recommended |
 | Daily refresh | **Removed (Ralitsa, 11 Dec 2026).** No scheduled rebuilds: Netlify's free plan has 300 credits a month and each production deploy costs 15. `src/lib/date-refresh.ts` corrects the date-dependent parts in the browser instead: top bar, featured event, „Какво следва“, recommendations, „остават X дни“, season, and the CTA on past event pages. The „Минали събития“ section, feeds and `.ics` only update on the next CMS change. | **Fixed** |
 | Calendar | `/sabitiya.ics` and per-event `.ics` | In place |
 | Analytics | Optional Plausible (no cookies) via `PUBLIC_PLAUSIBLE_DOMAIN` | Recommended; ask her |
@@ -228,7 +228,7 @@ The plain-language steps are in `website/README.md`, sections 3–6. In short:
 4. ~~Daily rebuild~~: removed. Do not add a build hook or scheduled function. ONA Club gets its own free Netlify account, separate from Ralitsa's other site.
 5. **Online editing (optional).** Set `PUBLIC_KEYSTATIC_GITHUB_REPO`, create the Keystatic GitHub App, and invite Kalina as a collaborator. **Draft workflow (Ralitsa, 12 Dec 2026):** Kalina edits, Ralitsa publishes once. Create branch `chernova`, make it the GitHub default branch so Keystatic saves there; Netlify production branch stays `main` (connect Netlify before switching the default, or set it explicitly). `netlify.toml` has `ignore` so non-main builds are skipped and cost no credits. Publishing = PR chernova → main, merge. Test this end to end before showing Kalina.
 6. **Domain.** Only after her approval of the temporary address: add onaclub.bg in Netlify and change DNS at the registrar.
-7. **Weekly email.** An RSS campaign in MailerLite or Brevo from `https://onaclub.bg/sabitiya/rss.xml`.
+7. **Newsletter, once or twice a month.** An RSS campaign in MailerLite or Brevo from `https://onaclub.bg/sabitiya/rss.xml`.
 
 ## 8. Open questions for Ralitsa
 
@@ -243,5 +243,5 @@ Ask only when the stage needs it. Do not send her this list all at once.
 4. Real ticket links for each event.
 5. Company name, ЕИК and address for the legal pages, and whether a lawyer will review them.
 6. Plausible analytics: yes or no.
-7. Which email service for the weekly RSS email: MailerLite or Brevo.
+7. Which email service for the RSS newsletter (once or twice a month): MailerLite or Brevo.
 8. The sender address for the confirmation emails (Apps Script sends from the Google account that owns the script).

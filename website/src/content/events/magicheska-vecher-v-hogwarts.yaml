@@ -1,4 +1,5 @@
 title: Магическа вечер в Хогуортс
+confirmed: true
 date: 2026-12-26
 startTime: '20:00'
 endTime: '02:00'
@@ -15,7 +16,6 @@ program:
 dressCode: Мантия, вратовръзка в цветовете на дома ти
 importantInfo:
   - 'Включено в билета: welcome напитка и материали за пръчка.'
-  - Снимаме за галерията и Instagram. Не искаш да си в кадър? Вземи розов стикер на входа.
-ticketUrl: https://example.com/bileti
-pastAlbum: halloween-masken-bal
+  - Снимаме за галерията и Instagram. Ако не искаш да те снимат, кажи на екипа ни или на фотографа на място.
+pastAlbum: one-direction-parti
 pastAlbumTitle: Миналия път в Maze

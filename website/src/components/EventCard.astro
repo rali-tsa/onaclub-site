@@ -10,7 +10,7 @@ const when = e.dateToBeConfirmed ? 'Датата предстои' : `${fmt.week
 ---
 <article class:list={['ecard card', layout]} data-date={e.date} data-cat={e.category}>
   <a href={href} class="pic" tabindex="-1" aria-hidden="true">
-    <Photo src={e.cover} ratio={layout === 'grid' ? '4 / 5' : undefined} class="ph-fill" />
+    <Photo src={e.cover} ratio="4 / 5" class="ph-fill" />
     <div class="date">
       {e.dateToBeConfirmed ? <div class="ev d">?</div> : <div class="ev d">{fmt.day(e.date)}</div>}
       <div class="m">{fmt.monShort(e.date)}</div>
@@ -33,8 +33,8 @@ const when = e.dateToBeConfirmed ? 'Датата предстои' : `${fmt.week
 <style>
   .ecard { height: 100%; }
   .pic { position: relative; display: block; }
-  .row .pic { flex: 0 0 300px; }
-  .row .pic :global(.ph) { height: 100%; min-height: 220px; }
+  /* Кориците са 4:5 навсякъде, за да не се режат надписите в тях. */
+  .row .pic { flex: 0 0 300px; align-self: flex-start; }
   .date { position: absolute; top: 14px; left: 14px; background: var(--pink); color: var(--red); border-radius: 14px; padding: 8px 12px; text-align: center; }
   .d { font-size: 30px; }
   .m { font-size: 11px; font-weight: 700; letter-spacing: .08em; }
@@ -50,16 +50,15 @@ const when = e.dateToBeConfirmed ? 'Датата предстои' : `${fmt.week
   .row .btn { align-self: flex-start; }
   @media (max-width: 720px) {
     .grid { flex-direction: row; }
-    .grid .pic { flex: 0 0 118px; }
-    .grid .pic :global(.ph) { aspect-ratio: auto !important; height: 100%; min-height: 170px; }
+    .grid .pic { flex: 0 0 128px; align-self: flex-start; margin: 14px 0 14px 14px; }
+    .grid .pic :global(.ph) { border-radius: 14px; }
     .grid .date { top: 8px; left: 8px; padding: 4px 8px; border-radius: 10px; }
     .grid .d { font-size: 22px; }
     .grid .txt { padding: 14px; gap: 6px; }
     .grid h3 { font-size: 20px; }
     .grid .btn { min-height: 40px; font-size: 14px; padding: 0 14px; }
     .row { flex-direction: column; }
-    .row .pic { flex: none; }
-    .row .pic :global(.ph) { aspect-ratio: 16 / 10; min-height: 0; }
+    .row .pic { flex: none; align-self: stretch; }
     .row .btn { align-self: stretch; }
     h3 { font-size: 24px; }
   }

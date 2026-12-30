@@ -3,7 +3,7 @@ const STARTED = Date.now();
 const SUB_KEY = 'ona_subscribed';
 const DISMISS_KEY = 'ona_popup_dismissed';
 
-export async function subscribe(form: HTMLFormElement): Promise<{ ok: boolean; message: string }> {
+export async function subscribe(form: HTMLFormElement): Promise<{ ok: boolean; message: string; confirm?: boolean }> {
   const data = new FormData(form);
   const email = String(data.get('email') || '').trim();
   const consent = data.get('consent') === 'on';
@@ -24,7 +24,9 @@ export async function subscribe(form: HTMLFormElement): Promise<{ ok: boolean; m
     });
     if (!res.ok) throw new Error(String(res.status));
     try { localStorage.setItem(SUB_KEY, '1'); } catch {}
-    return { ok: true, message: 'Готово! Провери пощата си и потвърди абонамента.' };
+    const out = await res.json().catch(() => ({}));
+    if (out.confirm === false) return { ok: true, confirm: false, message: 'Готово! Вече си в списъка.' };
+    return { ok: true, confirm: true, message: 'Готово! Провери пощата си и потвърди абонамента.' };
   } catch {
     return { ok: false, message: 'Нещо се обърка. Опитай пак след малко.' };
   }
@@ -43,7 +45,7 @@ document.querySelectorAll<HTMLFormElement>('form[data-subscribe]').forEach((form
     btn?.setAttribute('disabled', '');
     const r = await subscribe(form);
     btn?.removeAttribute('disabled');
-    if (r.ok) { location.href = '/blagodarim'; return; }
+    if (r.ok) { location.href = r.confirm === false ? '/blagodarim?confirmed=1' : '/blagodarim'; return; }
     setMsg(form, r.message);
   });
 });

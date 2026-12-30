@@ -24,7 +24,7 @@ if (rec.length === 0) {
   const others = events.filter((x) => x.slug !== e.slug && x.date >= today);
   rec = [...others.filter((x) => x.category === e.category), ...others.filter((x) => x.category !== e.category)].slice(0, 3);
 }
-const timeRange = e.startTime ? `${e.startTime}${e.endTime ? ` – ${e.endTime}` : ''}` : 'Часът предстои';
+const timeRange = e.secondStartTime ? eventTimeLabel(e) : e.startTime ? `${e.startTime}${e.endTime ? ` – ${e.endTime}` : ''}` : 'Часът предстои';
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'Event',
@@ -37,7 +37,7 @@ const jsonLd = {
   description: e.shortDescription,
   image: e.cover ? [new URL(e.cover, Astro.site).href] : undefined,
   organizer: { '@type': 'Organization', name: 'ONA Club', url: 'https://onaclub.bg' },
-  ...(e.ticketUrl ? { offers: { '@type': 'Offer', url: e.ticketUrl, availability: 'https://schema.org/InStock' } } : {}),
+  ...(e.ticketUrl && !e.ctaLabel ? { offers: { '@type': 'Offer', url: e.ticketUrl, availability: 'https://schema.org/InStock' } } : {}),
 };
 ---
 <Layout title={e.title} description={e.shortDescription || undefined} image={e.cover} active="events">
@@ -100,7 +100,7 @@ const jsonLd = {
 
   {!isPast && (
     <div class="sticky" data-upcoming-only>
-      <span>{e.dateToBeConfirmed ? 'Датата предстои' : `${fmt.day(e.date)} ${fmt.month(e.date)}`}{e.startTime && ` · ${e.startTime}`}</span>
+      <span>{e.dateToBeConfirmed ? 'Датата предстои' : `${fmt.day(e.date)} ${fmt.month(e.date)}`}{e.startTime && ` · ${eventTimeLabel(e)}`}</span>
       <a href={ctaHref} class="btn btn-red" data-ticket={cta.kind === 'ticket' ? '' : undefined} data-remind={cta.kind === 'remind' ? '' : undefined}>{cta.label}</a>
     </div>
   )}

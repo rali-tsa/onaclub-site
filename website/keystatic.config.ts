@@ -46,7 +46,7 @@ export default config({
       'Събития и снимки': ['events', 'albums'],
       'Съдържание на сайта': ['home', 'about', 'testimonials', 'faq'],
       Партньори: ['partners', 'partnersPage'],
-      Настройки: ['site', 'messages'],
+      Настройки: ['site', 'messages', 'pet'],
     },
   },
   collections: {
@@ -61,12 +61,21 @@ export default config({
           name: { label: 'Име на събитието', validation: { isRequired: true } },
           slug: { label: 'Адрес в сайта', description: 'Попълва се сам от името.', generate: slugify },
         }),
+        confirmed: fields.checkbox({
+          label: 'Потвърдено: покажи на сайта',
+          description: 'Без отметка събитието е само в админ панела и не се вижда никъде в сайта.',
+          defaultValue: false,
+        }),
         date: fields.date({ label: 'Дата', validation: { isRequired: true } }),
         dateToBeConfirmed: fields.checkbox({
           label: 'Датата още не е потвърдена',
           description: 'Показва „Датата предстои“ вместо точния ден.',
         }),
         startTime: fields.text({ label: 'Начален час', description: 'напр. 20:00. Празно = „Часът предстои“.' }),
+        secondStartTime: fields.text({
+          label: 'Втори начален час (по желание)',
+          description: 'Само ако има втора група, напр. 16:00. На сайта се показва „14:00 и 16:00“.',
+        }),
         endTime: fields.text({ label: 'Краен час (по желание)' }),
         venue: fields.text({ label: 'Място', description: 'напр. Maze, Варна' }),
         mapUrl: fields.url({ label: 'Линк към Google Maps (по желание)' }),
@@ -96,6 +105,10 @@ export default config({
           description: 'Бутонът става „Запиши се“ и води към линка по-долу (или към Контакти).',
         }),
         ticketUrl: fields.url({ label: 'Линк за билети / записване' }),
+        ctaLabel: fields.text({
+          label: 'Текст на бутона (по желание)',
+          description: 'Например „Запиши се със съобщение“. Работи заедно с линка по-горе. Ако е празно, бутонът е „Купи билет“.',
+        }),
         ticketsSoon: fields.checkbox({
           label: 'Билетите още не са пуснати',
           description: 'Бутонът става „Напомни ми“ и предлага абонамент за бюлетина.',
@@ -135,8 +148,9 @@ export default config({
             image: fields.image({ label: 'Снимка', directory: 'public/images/albums', publicPath: '/images/albums/' }),
             alt: fields.text({ label: 'Кратко описание (за незрящи)', defaultValue: 'Момент от събитието' }),
           }),
-          { label: 'Снимки', itemLabel: (p) => p.fields.alt.value || 'Снимка' }
+          { label: 'Снимки', description: 'Албум без снимки не се показва никъде в сайта. Появява се сам, щом качиш поне една снимка.', itemLabel: (p) => p.fields.alt.value || 'Снимка' }
         ),
+        allPhotosUrl: fields.url({ label: 'Линк към всички снимки (Google Drive, по желание)', description: 'Сложи линка към папката на това събитие. Папката трябва да е отворена за всеки с линка (само за разглеждане). Празно = бутонът е неактивен с текст „Линкът идва скоро“.' }),
         showOnHome: fields.checkbox({ label: 'Използвай снимки от този албум на началната страница', defaultValue: true }),
       },
     }),
@@ -176,7 +190,7 @@ export default config({
         email: fields.text({ label: 'Имейл за контакт', defaultValue: 'hello@onaclub.bg' }),
         phone: fields.text({ label: 'Телефон' }),
         instagram: fields.text({ label: 'Instagram (без @)', defaultValue: 'onaclub.bg' }),
-        tiktok: fields.text({ label: 'TikTok (без @)', defaultValue: 'ona.club' }),
+        tiktok: fields.text({ label: 'TikTok (без @)', defaultValue: 'onaclub.bg' }),
         announcement: fields.object(
           {
             active: fields.checkbox({ label: 'Покажи специално съобщение вместо автоматичното' }),
@@ -307,6 +321,49 @@ export default config({
         sentText: fields.text({ label: 'След формата за контакт – текст', multiline: true }),
         notFoundTitle: fields.text({ label: 'Страница „няма такава“ (404) – заглавие' }),
         notFoundText: fields.text({ label: 'Страница „няма такава“ (404) – текст' }),
+      },
+    }),
+
+    pet: singleton({
+      label: 'Неста (кученцето на началната страница)',
+      path: 'src/content/settings/pet',
+      format: { data: 'yaml' },
+      schema: {
+        active: fields.checkbox({
+          label: 'Покажи Неста на началната страница',
+          description: 'Махни отметката, за да я скриеш.',
+          defaultValue: true,
+        }),
+        name: fields.text({ label: 'Име', defaultValue: 'Неста' }),
+        greeting: fields.text({
+          label: 'Поздрав, когато някой влезе в сайта през началната страница',
+          description: 'Може да ползваш {име}.',
+          defaultValue: 'Здрасти! Аз съм {име}. Погали ме!',
+        }),
+        welcomeBack: fields.text({
+          label: 'Когато я повикат обратно, след като са я скрили',
+          defaultValue: 'О, хей ти! Липсваше ми.',
+        }),
+        phrases: fields.array(fields.text({ label: 'Фраза' }), {
+          label: 'Казва от време на време',
+          description: 'Може да ползваш {име}.',
+          itemLabel: (p) => p.value,
+        }),
+        petPhrases: fields.array(fields.text({ label: 'Фраза' }), {
+          label: 'Когато я погалят',
+          itemLabel: (p) => p.value,
+        }),
+        snackPhrases: fields.array(fields.text({ label: 'Фраза' }), {
+          label: 'След кокалче',
+          itemLabel: (p) => p.value,
+        }),
+        eventPhrase: fields.text({
+          label: 'Напомняне за следващото събитие (след 2 и повече дни)',
+          description: '{дни} = броят дни, {събитие} = името на събитието. Събитието се взима само от „Събития“, а балончето води към него.',
+          defaultValue: 'Остават {дни} дни до „{събитие}“! Ще дойдеш ли?',
+        }),
+        eventTomorrow: fields.text({ label: 'Напомняне, когато събитието е утре', defaultValue: 'Утре е „{събитие}“! Ще дойдеш ли?' }),
+        eventToday: fields.text({ label: 'Напомняне, когато събитието е днес', defaultValue: 'Днес е „{събитие}“! Ще дойдеш ли?' }),
       },
     }),
 

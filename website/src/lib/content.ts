@@ -53,9 +53,11 @@ export function daysUntil(iso: string, from = todaySofia()) {
 
 export type EventItem = Awaited<ReturnType<typeof getEvents>>[number];
 
+/** Само потвърдените събития. Всички страници, фийдове и календари минават оттук, затова скритите не се виждат никъде. */
 export async function getEvents() {
   const all = await reader.collections.events.all();
   return all
+    .filter(({ entry }) => entry.confirmed)
     .map(({ slug, entry }) => ({
       slug,
       ...entry,
@@ -80,22 +82,31 @@ export function nextFeatured(upcoming: EventItem[]) {
 
 export function eventTimeLabel(e: EventItem) {
   if (e.dateToBeConfirmed) return 'Датата предстои';
-  return e.startTime ? e.startTime : 'Часът предстои';
+  if (!e.startTime) return 'Часът предстои';
+  return e.secondStartTime ? `${e.startTime} и ${e.secondStartTime}` : e.startTime;
 }
 
 export function ctaFor(e: EventItem): { label: string; kind: 'ticket' | 'free' | 'remind' } {
   if (e.ticketsSoon || (!e.ticketUrl && !e.free)) return { label: 'Напомни ми', kind: 'remind' };
+  // Собствен текст на бутона: води право към линка, без прозореца за билети.
+  if (e.ctaLabel && e.ticketUrl) return { label: e.ctaLabel, kind: 'free' };
   if (e.free) return { label: 'Запиши се', kind: 'free' };
   return { label: 'Купи билет', kind: 'ticket' };
 }
 
+/** Албум без снимки не се показва никъде в сайта, докато не му качат поне една. */
 export async function getAlbums() {
   const all = await reader.collections.albums.all();
   return all
+    .filter(({ entry }) => entry.photos.some((p) => p.image))
     .map(({ slug, entry }) => ({ slug, ...entry, date: entry.date ?? '1970-01-01' }))
     .sort((a, b) => b.date.localeCompare(a.date));
 }
 
 export async function getSite() {
   return (await reader.singletons.site.read())!;
+}
+
+export async function getPet() {
+  return await reader.singletons.pet.read();
 }

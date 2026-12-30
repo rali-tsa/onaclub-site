@@ -15,7 +15,13 @@ const a = (await getAlbums()).find((x) => x.slug === Astro.params.slug)!;
     <p class="meta">{fmt.day(a.date)} {fmt.month(a.date)} {a.date.slice(0, 4)}{a.venue && ` · ${a.venue}`}{a.photographer && ` · Снимки: ${a.photographer}`}</p>
   </section>
   <section class="wrap section pt0">
-    {a.photos.length === 0 ? <p>Снимките идват скоро.</p> : (
+    {a.allPhotosUrl ? (
+      <p class="all"><a href={a.allPhotosUrl} class="btn btn-line btn-lg" target="_blank" rel="noopener">Виж всички снимки</a></p>
+    ) : a.photos.length > 0 && (
+      <p class="all"><span class="btn btn-line btn-lg off" role="link" aria-disabled="true">Виж всички снимки</span><span class="soon">Линкът идва скоро</span></p>
+    )}
+    {a.photos.length === 0 && !a.allPhotosUrl && <p>Снимките идват скоро.</p>}
+    {a.photos.length > 0 && (
       <div class="photos">
         {a.photos.map((p, i) => (
           <button type="button" class="ph-btn" data-i={i} aria-label={`Отвори снимка ${i + 1}`}>
@@ -53,6 +59,9 @@ const a = (await getAlbums()).find((x) => x.slug === Astro.params.slug)!;
   .title { font-size: clamp(40px, 6vw, 72px); }
   .meta { color: var(--red-soft); font-size: 15px; }
   .pt0 { padding-top: 0; }
+  .all { margin-bottom: 28px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
+  .off { opacity: .55; cursor: not-allowed; pointer-events: none; }
+  .soon { font-size: 14px; font-weight: 600; color: var(--red-soft); }
   .photos { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
   .ph-btn { padding: 0; border: 0; background: none; cursor: zoom-in; border-radius: 16px; overflow: hidden; }
   .next { text-align: center; margin-top: 40px; }
@@ -63,5 +72,5 @@ const a = (await getAlbums()).find((x) => x.slug === Astro.params.slug)!;
   .lb-x { top: 16px; right: 16px; }
   .lb-prev { left: 16px; top: 50%; }
   .lb-next { right: 16px; top: 50%; }
-  @media (max-width: 720px) { .photos { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 720px) { .photos { grid-template-columns: 1fr 1fr; } .all .btn { width: 100%; } }
 </style>

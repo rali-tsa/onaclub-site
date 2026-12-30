@@ -26,7 +26,7 @@ const years = [...new Set(albums.map((a) => a.date.slice(0, 4)))];
           <div class="pad">
             <span class="meta">{fmt.day(a.date)} {fmt.month(a.date)} {a.date.slice(0, 4)}{a.venue && ` · ${a.venue}`}</span>
             <h2 class="ev">{a.title}</h2>
-            <span class="count">{a.photos.length > 0 ? `${a.photos.length} снимки →` : 'Снимките идват скоро'}</span>
+            <span class="count">{a.photos.length > 0 ? `${a.photos.length} снимки →` : a.allPhotosUrl ? 'Виж всички снимки →' : 'Снимките идват скоро'}</span>
           </div>
         </a>
       ))}

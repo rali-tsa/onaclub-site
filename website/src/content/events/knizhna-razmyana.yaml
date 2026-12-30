@@ -1,6 +1,14 @@
 title: Книжна размяна
+confirmed: true
 date: 2026-12-17
+dateToBeConfirmed: false
 venue: Социалната чайна, Варна
 category: knizhen-klub
+cover: /images/events/knizhna-razmyana/cover.jpeg
 shortDescription: Носим книга, която обичаме, и си тръгваме с нова. Чай, разговори и препоръки.
+program: []
+importantInfo: []
 free: true
+ticketsSoon: false
+featured: false
+recommended: []

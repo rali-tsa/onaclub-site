@@ -1,12 +1,19 @@
 title: Коледен брънч по пижами
+confirmed: true
 date: 2026-12-13
+dateToBeConfirmed: false
 startTime: '16:00'
 venue: Why Not Cafe, Варна
 category: branch
+cover: /images/events/koleden-branch-po-pizhami/cover.jpeg
 shortDescription: 'Празнично меню, Secret Santa, коледна томбола и подаръци. Дрескод: пижами.'
 program:
   - Празничен брънч
   - Secret Santa
   - Коледна томбола
 dressCode: Пижами
-ticketUrl: https://example.com/bileti
+importantInfo: []
+free: false
+ticketsSoon: false
+featured: false
+recommended: []

@@ -1,0 +1,36 @@
+title: 'Пижамено парти'
+date: 2026-03-15
+cover: /images/albums/pizhameno-parti/cover.webp
+photos:
+  - image: /images/albums/pizhameno-parti/photos/0/image.webp
+    alt: Гостенка по пижама отваря розова торбичка с подаръци
+  - image: /images/albums/pizhameno-parti/photos/1/image.webp
+    alt: Кула от лилави кутии с подаръци
+  - image: /images/albums/pizhameno-parti/photos/2/image.webp
+    alt: Розови торбички с подаръци, подредени на маса
+  - image: /images/albums/pizhameno-parti/photos/3/image.webp
+    alt: Приятелки разговарят на обща маса
+  - image: /images/albums/pizhameno-parti/photos/4/image.webp
+    alt: Три приятелки по пижами до украса с цветя
+  - image: /images/albums/pizhameno-parti/photos/5/image.webp
+    alt: Гостенки по пижами участват в игра
+  - image: /images/albums/pizhameno-parti/photos/6/image.webp
+    alt: Гостенки по пижами в редица пред цветен стенопис
+  - image: /images/albums/pizhameno-parti/photos/7/image.webp
+    alt: Две водещи по пижами с микрофон
+  - image: /images/albums/pizhameno-parti/photos/8/image.webp
+    alt: Момиче по черна пижама снима с телефона си
+  - image: /images/albums/pizhameno-parti/photos/9/image.webp
+    alt: Гостенки по пижами танцуват с вдигнати ръце
+  - image: /images/albums/pizhameno-parti/photos/10/image.webp
+    alt: Гостенките, събрани под кръглите лампи
+  - image: /images/albums/pizhameno-parti/photos/11/image.webp
+    alt: Две водещи разговарят в кресла
+  - image: /images/albums/pizhameno-parti/photos/12/image.webp
+    alt: Усмихната гостенка с розова торбичка с подарък
+  - image: /images/albums/pizhameno-parti/photos/13/image.webp
+    alt: Маса с розови торбички за гостенките
+  - image: /images/albums/pizhameno-parti/photos/14/image.webp
+    alt: Обща снимка на всички по пижами
+allPhotosUrl: https://drive.google.com/drive/folders/1yWLpHYw5KxC6dfeChLLSmpDXPKsm6Ukt
+showOnHome: true

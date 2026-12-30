@@ -1,15 +1,15 @@
 email: hello@onaclub.bg
 phone: +359 885 59 14 73
 instagram: onaclub.bg
-tiktok: ona.club
+tiktok: onaclub.bg
 announcement:
   active: false
-  text: ''
-  link: ''
 footerTitle: Не изпускай следващото събитие
 footerText: Нови дати и ранни билети, 1–2 пъти месечно.
 footerTagline: Събития за момичета във Варна.
-eventsIntro: Избери събитие и си запази място. Билетите често свършват по-бързо, отколкото очакваш.
+eventsIntro: >-
+  Избери събитие и си запази място. Билетите често свършват по-бързо, отколкото
+  очакваш.
 galleryIntro: Открий себе си и ни отбележи в Instagram
 popup:
   eyebrow: Бюлетинът на ONA Club
