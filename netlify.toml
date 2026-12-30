@@ -17,10 +17,12 @@
     Referrer-Policy = "strict-origin-when-cross-origin"
     Permissions-Policy = "camera=(), microphone=(), geolocation=()"
 
+# Images replaced in the CMS keep their file name, so browsers must check for a newer one.
+# Unchanged images still come from the browser cache (304).
 [[headers]]
   for = "/images/*"
   [headers.values]
-    Cache-Control = "public, max-age=604800"
+    Cache-Control = "public, max-age=0, must-revalidate"
 
 # The guest's surname was misspelled in the event address. Keep old links working.
 [[redirects]]
