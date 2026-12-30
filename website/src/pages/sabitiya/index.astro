@@ -2,12 +2,13 @@
 import Layout from '../../layouts/Layout.astro';
 import EventCard from '../../components/EventCard.astro';
 import Photo from '../../components/Photo.astro';
-import { getSite, getUpcoming, getPast, getAlbums, seasonLabel, fmt, CATEGORY_LABELS } from '../../lib/content';
+import { getSite, getUpcoming, getAlbums, todaySofia, seasonLabel, fmt, CATEGORY_LABELS } from '../../lib/content';
 
 const site = await getSite();
 const upcoming = await getUpcoming();
-const past = (await getPast()).slice(0, 4);
-const albums = await getAlbums();
+// Минали събития: последните 4 албума със снимки от галерията
+const today = todaySofia();
+const past = (await getAlbums()).filter((a) => a.date <= today).slice(0, 4);
 const cats = [...new Set(upcoming.map((e) => e.category))];
 
 // Групи по месец за списъка
@@ -28,7 +29,6 @@ const months = [...groups.keys()].map((k) => {
   while (cells.length % 7) cells.push(null);
   return { key: k, label: fmt.monthYear(`${k}-01`), cells, events: groups.get(k)! };
 });
-const pastAlbum = (title: string) => albums.find((a) => a.title === title);
 ---
 <Layout title="Събития" active="events" description="Календар на събитията на ONA Club във Варна: партита, брънчове, книжен клуб и работилници.">
   <section class="wrap top">
@@ -88,15 +88,12 @@ const pastAlbum = (title: string) => albums.find((a) => a.title === title);
         <a href="/galeriya" class="btn btn-red btn-lg">Разгледай галерията →</a>
       </div>
       <div class="past">
-        {past.map((e) => {
-          const al = pastAlbum(e.title);
-          return (
-            <a href={al ? `/galeriya/${al.slug}` : '/galeriya'} class="past-item">
-              <Photo src={al?.cover || e.cover} ratio="1 / 1" />
-              <span>{e.title}</span>
-            </a>
-          );
-        })}
+        {past.map((a) => (
+          <a href={`/galeriya/${a.slug}`} class="past-item">
+            <Photo src={a.cover || a.photos[0]?.image} ratio="4 / 5" />
+            <span>{a.title}</span>
+          </a>
+        ))}
       </div>
     </section>
   )}
