@@ -41,7 +41,7 @@ Everything in sections 2 and 3 is fixed.
 ### Business and content
 
 - All site copy is in **Bulgarian**. URLs are Bulgarian in Latin letters (`/sabitiya`, `/galeriya`, `/za-nas`, `/kontakti`), except the partners page, which is **`/partners`** in English, as she asked.
-- The partner list, in this order: Сиела, Сенсей, Хармоника, Maze, Лабораторията, Why Not Cafe, Crave4, So Pharmacy, Социалната чайна, Picnic Days Варна, The Brick. Logo files are still missing (section 6).
+- The partner list, in this order: Сиела, Sinsay, Хармоника, Maze, Лабораторията, Why Not Cafe, Crave4, So Pharmacy, Социалната чайна, Picnic Days Варна, The Brick. Logo files are still missing (section 6).
 - The 6 testimonials in the seed content are real reviews from an Instagram post. Show them **without captions**: no name, no "guest", no event type.
 - Kalina is presented as **the founder**, with her photo, on the home page and the About page.
 - About page title: „Всяка приятелка някога е била непозната.“
