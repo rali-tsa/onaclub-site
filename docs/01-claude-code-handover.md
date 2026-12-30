@@ -11,7 +11,7 @@ Last updated 10 December 2026. Read this whole file before you change any code. 
 | | |
 |---|---|
 | Owner | Ralitsa Polimenova runs the project. Kalina Georgieva is the founder of ONA Club and the face of the brand. Both are non-technical, and both must be able to change everything on the site in the CMS without touching code. |
-| What ONA Club is | A women's community in Varna. It runs themed parties, brunches, a book club, workshops and talks. Events are **for girls and women only**. |
+| What ONA Club is | A women's community in Varna. It runs themed parties, brunches, a book club, workshops and talks. Events are **open to everyone** (changed by Ralitsa on 30 December 2026). |
 | Built | `website/`: the full site in Astro 7 with the Keystatic CMS, all pages, the newsletter flow to Google Sheets, feeds, forms and legal page drafts. Seed content includes 6 events, 4 albums, 6 real testimonials and 11 partners. |
 | Not done | Real photos, partner logo files, real ticket links, legal company details. Nothing has been deployed. GitHub, Netlify and the Google Sheet do not exist yet. |
 | Live | Nothing. The domain onaclub.bg is not pointed anywhere. |
