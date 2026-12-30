@@ -28,7 +28,7 @@ const months = [...groups.keys()].map((k) => {
   while (cells.length % 7) cells.push(null);
   return { key: k, label: fmt.monthYear(`${k}-01`), cells, events: groups.get(k)! };
 });
-const pastAlbum = (title: string) => albums.find((a) => a.title === title);
+const pastAlbum = (title: string) => albums.find((a) => a.title === title && a.photos.length > 0);
 ---
 <Layout title="Събития" active="events" description="Календар на събитията на ONA Club във Варна: партита, брънчове, книжен клуб и работилници.">
   <section class="wrap top">
@@ -91,8 +91,8 @@ const pastAlbum = (title: string) => albums.find((a) => a.title === title);
         {past.map((e) => {
           const al = pastAlbum(e.title);
           return (
-            <a href={al ? `/galeriya/${al.slug}` : '/galeriya'} class="past-item">
-              <Photo src={al?.cover || e.cover} ratio="1 / 1" />
+            <a href={al ? `/galeriya/${al.slug}` : `/sabitiya/${e.slug}`} class="past-item">
+              <Photo src={al?.cover || e.cover} ratio="4 / 5" />
               <span>{e.title}</span>
             </a>
           );
