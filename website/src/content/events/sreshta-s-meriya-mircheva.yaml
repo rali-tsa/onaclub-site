@@ -42,6 +42,8 @@ description: >-
 program: []
 importantInfo: []
 free: false
-ticketsSoon: true
+ticketUrl: https://www.instagram.com/onaclub.bg/
+ctaLabel: Запиши се със съобщение
+ticketsSoon: false
 featured: false
 recommended: []

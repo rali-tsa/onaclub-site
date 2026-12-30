@@ -37,7 +37,7 @@ const jsonLd = {
   description: e.shortDescription,
   image: e.cover ? [new URL(e.cover, Astro.site).href] : undefined,
   organizer: { '@type': 'Organization', name: 'ONA Club', url: 'https://onaclub.bg' },
-  ...(e.ticketUrl ? { offers: { '@type': 'Offer', url: e.ticketUrl, availability: 'https://schema.org/InStock' } } : {}),
+  ...(e.ticketUrl && !e.ctaLabel ? { offers: { '@type': 'Offer', url: e.ticketUrl, availability: 'https://schema.org/InStock' } } : {}),
 };
 ---
 <Layout title={e.title} description={e.shortDescription || undefined} image={e.cover} active="events">

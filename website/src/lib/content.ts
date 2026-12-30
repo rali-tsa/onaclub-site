@@ -88,6 +88,8 @@ export function eventTimeLabel(e: EventItem) {
 
 export function ctaFor(e: EventItem): { label: string; kind: 'ticket' | 'free' | 'remind' } {
   if (e.ticketsSoon || (!e.ticketUrl && !e.free)) return { label: 'Напомни ми', kind: 'remind' };
+  // Собствен текст на бутона: води право към линка, без прозореца за билети.
+  if (e.ctaLabel && e.ticketUrl) return { label: e.ctaLabel, kind: 'free' };
   if (e.free) return { label: 'Запиши се', kind: 'free' };
   return { label: 'Купи билет', kind: 'ticket' };
 }
