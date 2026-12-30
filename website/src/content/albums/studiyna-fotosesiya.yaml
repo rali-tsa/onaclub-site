@@ -33,4 +33,5 @@ photos:
     alt: 'Участничка снима с фотоапарат'
   - image: /images/albums/studiyna-fotosesiya/photos/14/image.webp
     alt: 'Участничка с рокля на цветя'
+allPhotosUrl: https://drive.google.com/drive/folders/1453H6lfDf2uJnthMOlv-CqqBXU9tNDZx
 showOnHome: true
