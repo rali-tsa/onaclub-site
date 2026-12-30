@@ -1,10 +1,17 @@
 title: K-pop парти Vol. 2
 confirmed: true
 date: 2027-01-24
+dateToBeConfirmed: false
+startTime: '16:00'
 venue: The Brick Port, Варна
 category: parti
-cover: /images/events/k-pop-parti-vol-2/cover.webp
+cover: /images/events/k-pop-parti-vol-2/cover.jpeg
 shortDescription: DJ сетове, random dance play, игри и награди. Vol. 1 събра над 300 души.
+program: []
+importantInfo: []
+free: false
 ticketsSoon: true
+featured: false
 pastAlbum: k-pop-parti-vol-1
 pastAlbumTitle: Така беше на Vol. 1
+recommended: []
